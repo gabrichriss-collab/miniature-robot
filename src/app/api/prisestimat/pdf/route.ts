@@ -41,7 +41,7 @@ function buildInput(raw: unknown): EstimateInput | null {
     const unitIn = typeof l.unit === "string" ? l.unit.slice(0, 8) : "m²";
     // Samme regel som /api/estimate: enten en priset post, eller en linje
     // som vurderes etter befaring. Aldri en stille null.
-    const kind = classifyLine(entry, description, unitIn);
+    const kind = classifyLine(entry, description, unitIn, qty);
     if (!kind) return [];
     if (kind.kind === "assessment") {
       return [

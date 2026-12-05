@@ -369,12 +369,16 @@ export default function PrisestimatBuilder({
         )}
       </Step>
 
-      {hasLines && estimate ? (
+      {hasLines && estimate && estimate.lines.length > 0 ? (
         <Step
           n={3}
           id="steg-3"
-          title="Last ned eller be om befaring"
-          help="Last ned estimatet som PDF, eller send det til oss og be om en gratis, uforpliktende befaring."
+          title={estimate.hasPricedLines ? "Last ned eller be om befaring" : "Be om befaring"}
+          help={
+            estimate.hasPricedLines
+              ? "Last ned estimatet som PDF, eller send det til oss og be om en gratis, uforpliktende befaring."
+              : "Send det du har lagt inn til oss og be om en gratis, uforpliktende befaring."
+          }
         >
           <div className="grid gap-12 lg:grid-cols-12">
             {estimate.hasPricedLines ? (
@@ -492,6 +496,16 @@ function EstimatePanel({
   if (!estimate) {
     return (
       <p className="eyebrow text-ink/50">Beregner …</p>
+    );
+  }
+
+  // Ingen linje er klar ennå (f.eks. et halvskrevet ord uten mengde).
+  if (estimate.lines.length === 0) {
+    return (
+      <p className="border border-dashed border-ink/20 p-6 text-ink/60">
+        Prisen dukker opp her så snart du har skrevet inn hva som skal
+        gjøres.
+      </p>
     );
   }
 

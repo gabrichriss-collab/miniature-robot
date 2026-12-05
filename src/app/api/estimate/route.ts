@@ -165,7 +165,7 @@ export async function POST(req: Request) {
     // Arbeidsnøkkel og oppskrift slås opp SERVERSIDE ut fra katalog-ID.
     // Klienten får aldri oppgi dem. Linjer vi ikke kan prise hoppes IKKE
     // over — de returneres som «vurderes etter befaring».
-    const kind = classifyLine(entry, line.description, line.unit);
+    const kind = classifyLine(entry, line.description, line.unit, quantity);
     if (!kind) continue;
     if (kind.kind === "assessment") {
       assessmentLines.push({

@@ -29,7 +29,8 @@ export type LineClassification =
 export function classifyLine(
   entry: PriceEntry | undefined,
   description: string | undefined,
-  unit: string | undefined
+  unit: string | undefined,
+  quantity: number
 ): LineClassification | null {
   const text = (description ?? "").trim();
   const label = entry?.name ?? text;
@@ -50,6 +51,11 @@ export function classifyLine(
   if (entry?.workItemKey && laborHoursForItem(entry.workItemKey) != null) {
     return { kind: "priced", entry: entry as PriceEntry & { workItemKey: string } };
   }
+
+  // Fritekst uten treff regnes først som en befaringslinje når kunden har
+  // fylt inn en mengde. Ellers ville et halvskrevet ord («terr …») blinke
+  // «Pris vurderes etter befaring» mens kunden fortsatt skriver.
+  if (!entry && (quantity <= 0 || text.length < 3)) return null;
 
   return {
     kind: "assessment",

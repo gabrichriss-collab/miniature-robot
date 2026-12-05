@@ -27,7 +27,9 @@ export const ASSESSMENT_RULES: AssessmentRule[] = [
   {
     catalogueName: "Takterrasse",
     note: "Takterrasse vurderes etter befaring — tetting, isolasjon og bæring må sjekkes.",
-    pattern: /\btak ?terr?ass|\bterr?ass\w* (på|paa) (et |taket\b|tak\b)|\bomvendt tak/
+    // «på (et) …tak(et)» — krever ordet tak, også i sammensetninger som
+    // «garasjetaket». «terrasse på et hus» og «på bakken» treffer ikke.
+    pattern: /\btak ?terr?ass|\bterr?ass\w* (på|paa|oppå|oppaa) (et |ett )?\S*tak(et|ene)?\b|\bomvendt tak/
   },
   {
     catalogueName: "Takvindu",

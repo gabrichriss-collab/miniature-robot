@@ -30,10 +30,10 @@ const entry = (name: string) => {
 
 test("BEFARING: katalogtreff uten arbeidsmodell blir «vurderes etter befaring»", () => {
   for (const name of ["Taktekking (takstein)", "Takrenner", "Rekkverk m/ glass", "Takterrasse", "Takvindu"]) {
-    const c = classifyLine(entry(name), name, undefined);
+    const c = classifyLine(entry(name), name, undefined, 1);
     assert.equal(c?.kind, "assessment", name);
   }
-  const c = classifyLine(entry("Taktekking (takstein)"), "takstein", undefined);
+  const c = classifyLine(entry("Taktekking (takstein)"), "takstein", undefined, 80);
   assert.ok(c?.kind === "assessment");
   if (c?.kind === "assessment") {
     assert.equal(c.label, "Taktekking (takstein)");
@@ -43,7 +43,7 @@ test("BEFARING: katalogtreff uten arbeidsmodell blir «vurderes etter befaring»
 });
 
 test("BEFARING: fritekst uten treff i prislista forsvinner ikke", () => {
-  const c = classifyLine(undefined, "Bygge pizzaovn i hagen", "stk");
+  const c = classifyLine(undefined, "Bygge pizzaovn i hagen", "stk", 1);
   assert.ok(c?.kind === "assessment");
   if (c?.kind === "assessment") {
     assert.equal(c.label, "Bygge pizzaovn i hagen");
@@ -52,8 +52,8 @@ test("BEFARING: fritekst uten treff i prislista forsvinner ikke", () => {
 });
 
 test("BEFARING: helt tom rad gir ingenting", () => {
-  assert.equal(classifyLine(undefined, "   ", "m²"), null);
-  assert.equal(classifyLine(undefined, undefined, undefined), null);
+  assert.equal(classifyLine(undefined, "   ", "m²", 5), null);
+  assert.equal(classifyLine(undefined, undefined, undefined, 5), null);
 });
 
 test("BEFARING: vanlige poster prises fortsatt", () => {
@@ -62,7 +62,7 @@ test("BEFARING: vanlige poster prises fortsatt", () => {
     ["Montering vindu (standard)", "bytte vindu"],
     ["Utvendig kledning", "ny kledning"]
   ]) {
-    assert.equal(classifyLine(entry(name), text, undefined)?.kind, "priced", name);
+    assert.equal(classifyLine(entry(name), text, undefined, 10)?.kind, "priced", name);
   }
 });
 
@@ -116,8 +116,17 @@ test("BEFARING: befaringslinjer lekker ikke interne felter", () => {
 
 test("TAKTERRASSE: prises aldri som vanlig terrasse — heller ikke om nettleseren sender terrasseposten", () => {
   const terrace = entry("Bygging av terrasse (standard)");
-  for (const text of ["takterrasse", "Ny takterrasse 20 m²", "terrasse på taket", "terrasse på tak", "omvendt tak"]) {
-    const c = classifyLine(terrace, text, "m²");
+  for (const text of [
+    "takterrasse",
+    "Ny takterrasse 20 m²",
+    "terrasse på taket",
+    "terrasse på tak",
+    "terrasse på et tak",
+    "terrasse på garasjetaket",
+    "terrasse oppå garasjetaket",
+    "omvendt tak"
+  ]) {
+    const c = classifyLine(terrace, text, "m²", 20);
     assert.equal(c?.kind, "assessment", text);
   }
 });
@@ -125,7 +134,7 @@ test("TAKTERRASSE: prises aldri som vanlig terrasse — heller ikke om nettleser
 test("TAKVINDU: prises aldri som vindu i vegg", () => {
   const win = entry("Montering vindu (standard)");
   for (const text of ["takvindu", "bytte takvindu", "2 stk Velux", "nytt ovenlys"]) {
-    assert.equal(classifyLine(win, text, "stk")?.kind, "assessment", text);
+    assert.equal(classifyLine(win, text, "stk", 1)?.kind, "assessment", text);
   }
 });
 
@@ -162,6 +171,31 @@ test("KATALOG: hver befaringsregel har en katalogpost uten arbeidsnøkkel", () =
     assert.ok(e, `mangler katalogpost ${r.catalogueName}`);
     assert.equal(e!.workItemKey, undefined, r.catalogueName);
   }
+});
+
+test("TAKTERRASSE: vanlige terrasser med «på» i teksten prises fortsatt", () => {
+  const terrace = entry("Bygging av terrasse (standard)");
+  for (const text of [
+    "terrasse på et hus",
+    "terrasse på bakken",
+    "terrasse på baksiden",
+    "terrasse på 30 m²",
+    "terrasse på stakittsiden"
+  ]) {
+    assert.equal(classifyLine(terrace, text, "m²", 30)?.kind, "priced", text);
+  }
+});
+
+test("BEFARING: halvskrevet fritekst uten mengde gir ingen befaringsmelding", () => {
+  // Kunden skriver fortsatt — ingen treff ennå, og ingen mengde.
+  assert.equal(classifyLine(undefined, "terr", "m²", 0), null);
+  assert.equal(classifyLine(undefined, "te", "m²", 5), null);
+  // Med mengde og et ord som ikke finnes i lista → befaring.
+  assert.equal(classifyLine(undefined, "pizzaovn", "stk", 1)?.kind, "assessment");
+  // Et tydelig katalogtreff uten arbeidsmodell vises selv uten mengde.
+  assert.equal(classifyLine(entry("Taktekking (takstein)"), "takstein", "m²", 0)?.kind, "assessment");
+  // Takterrasse vises med en gang — intensjonen er tydelig.
+  assert.equal(classifyLine(undefined, "takterrasse", "m²", 0)?.kind, "assessment");
 });
 
 /* ── 3. PDF uten timer og timerate ────────────────────────────── */
