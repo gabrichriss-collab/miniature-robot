@@ -19,7 +19,6 @@ import {
   laborLinesForRows,
   type EstimateInput
 } from "./estimateCalc";
-import { formatHours } from "../../lib/pricing/format";
 import {
   ESTIMATE_DISCLAIMER,
   ESTIMATE_DISCLAIMER_CLOSING,
@@ -94,10 +93,9 @@ const styles = StyleSheet.create({
     paddingTop: 6,
     paddingBottom: 6
   },
-  colName: { width: "50%", paddingRight: 8 },
-  colQty: { width: "15%", textAlign: "right" },
-  colPrice: { width: "17%", textAlign: "right" },
-  colTotal: { width: "18%", textAlign: "right", fontFamily: "Helvetica-Bold" },
+  colName: { width: "58%", paddingRight: 8 },
+  colQty: { width: "17%", textAlign: "right" },
+  colTotal: { width: "25%", textAlign: "right", fontFamily: "Helvetica-Bold" },
   totalsBlock: {
     marginTop: 24,
     paddingTop: 12,
@@ -112,7 +110,9 @@ const styles = StyleSheet.create({
   totalGrand: {
     flexDirection: "row",
     justifyContent: "space-between",
+    alignItems: "flex-end",
     marginTop: 10,
+    marginBottom: 8,
     paddingTop: 10,
     borderTopWidth: 1,
     borderTopColor: colors.ink
@@ -125,7 +125,8 @@ const styles = StyleSheet.create({
   },
   grandValue: {
     fontFamily: "Times-Roman",
-    fontSize: 22
+    fontSize: 22,
+    lineHeight: 1.2
   },
   disclaimer: {
     marginTop: 36,
@@ -204,8 +205,7 @@ export function EstimatePdf({ input }: { input: EstimateInput }) {
         <View style={styles.tableHeader}>
           <Text style={[styles.colName, styles.eyebrow]}>Beskrivelse</Text>
           <Text style={[styles.colQty, styles.eyebrow]}>Mengde</Text>
-          <Text style={[styles.colPrice, styles.eyebrow]}>Timer</Text>
-          <Text style={[styles.colTotal, styles.eyebrow]}>Arbeid</Text>
+          <Text style={[styles.colTotal, styles.eyebrow]}>Arbeid (eks. mva)</Text>
         </View>
 
         {input.rows.map((r, i) => {
@@ -217,20 +217,23 @@ export function EstimatePdf({ input }: { input: EstimateInput }) {
             <View key={`${r.id}-${i}`} style={styles.tableRow}>
               <View style={styles.colName}>
                 <Text>{r.name || "—"}</Text>
-                {r.note ? <Text style={styles.small}>{r.note}</Text> : null}
+                {r.requiresAssessment && r.assessmentNote ? (
+                  <Text style={styles.small}>{r.assessmentNote}</Text>
+                ) : r.note ? (
+                  <Text style={styles.small}>{r.note}</Text>
+                ) : null}
               </View>
               <Text style={styles.colQty}>
                 {r.qty || "—"} {r.unit}
               </Text>
-              <Text style={styles.colPrice}>
-                {l ? `${formatHours(l.totalLaborHours)} t` : "—"}
-              </Text>
               <Text style={styles.colTotal}>
-                {l
-                  ? `${formatNok(l.laborPriceExVat)} kr`
-                  : legacy > 0
-                    ? `${formatNok(legacy)} kr`
-                    : "—"}
+                {r.requiresAssessment
+                  ? "Vurderes etter befaring"
+                  : l
+                    ? `${formatNok(l.laborPriceExVat)} kr`
+                    : legacy > 0
+                      ? `${formatNok(legacy)} kr`
+                      : "—"}
               </Text>
             </View>
           );
@@ -238,10 +241,9 @@ export function EstimatePdf({ input }: { input: EstimateInput }) {
 
         <View style={styles.totalsBlock}>
           <View style={styles.totalsRow}>
-            <Text>
-              Arbeid — {formatHours(t.laborHours)} t ×{" "}
-              {formatNok(t.estimate.hourlyRateExVat)} kr/t (eks. mva)
-            </Text>
+            {/* Bare summen. Timeforbruk og timerate er intern
+                kalkulasjon og skal ikke stå i kundens dokument. */}
+            <Text>Arbeid (eks. mva)</Text>
             <Text>{formatNok(t.laborExVat + t.legacyExVat)} kr</Text>
           </View>
           <View style={styles.totalsRow}>
@@ -272,6 +274,16 @@ export function EstimatePdf({ input }: { input: EstimateInput }) {
           </View>
         </View>
 
+        {input.rows.some((r) => r.requiresAssessment) ? (
+          <View style={{ marginTop: 20 }}>
+            <Text style={styles.eyebrow}>Vurderes etter befaring</Text>
+            <Text style={[styles.small, { marginTop: 4 }]}>
+              Poster merket «Vurderes etter befaring» er ikke med i summen over.
+              De prises etter en gratis, uforpliktende befaring.
+            </Text>
+          </View>
+        ) : null}
+
         {t.estimate.unpricedMaterials.length > 0 ? (
           <View style={{ marginTop: 20 }}>
             <Text style={styles.eyebrow}>Avklares separat</Text>
@@ -283,7 +295,9 @@ export function EstimatePdf({ input }: { input: EstimateInput }) {
           </View>
         ) : null}
 
-        <View style={styles.disclaimer}>
+        {/* wrap={false}: forbeholdet flyttes helt til neste side i stedet for
+            å deles med en tom ramme igjen nederst på første side. */}
+        <View style={styles.disclaimer} wrap={false}>
           <Text>
             {ESTIMATE_DISCLAIMER} {ESTIMATE_DISCLAIMER_CLOSING}
           </Text>

@@ -33,10 +33,20 @@ import { calcMaterialLine } from "./calculateMaterials";
  * referansepriser, forbruksmengder, svinn, prisbuffer, oppskrifter og
  * vanskelighetsmultiplikatorer.
  */
+/** Linje som vurderes etter befaring — se server/pricing/assessment.ts. */
+export type AssessmentLine = {
+  requestId: string;
+  label: string;
+  unit: string;
+  quantity: number;
+  note: string;
+};
+
 export function toCustomerEstimate(
   requestLines: EstimateRequestLine[],
   engineLines: Array<EstimateLine & { requestId: string }>,
-  tier: MaterialTier
+  tier: MaterialTier,
+  assessmentLines: AssessmentLine[] = []
 ): CustomerEstimateSummary {
   const result = calculateEstimate(engineLines);
 
@@ -124,12 +134,30 @@ export function toCustomerEstimate(
       notIncluded: material.pending.map((p) => p.label),
       laborPending: labor.laborPending,
       pendingNote: labor.pendingNote,
-      chosenOptions: chosen
+      chosenOptions: chosen,
+      requiresAssessment: false
     };
   });
 
+  // Linjer som vurderes etter befaring. De er IKKE med i noen sum — men de
+  // forsvinner heller ikke. Kunden ser dem med en tydelig merknad.
+  const assessed: CustomerEstimateLine[] = assessmentLines.map((a) => ({
+    id: a.requestId,
+    label: a.label,
+    unit: a.unit,
+    quantity: a.quantity,
+    laborExVat: 0,
+    materialExVat: 0,
+    materialComplete: true,
+    notIncluded: [],
+    laborPending: true,
+    pendingNote: a.note,
+    chosenOptions: [],
+    requiresAssessment: true
+  }));
+
   return {
-    lines,
+    lines: [...lines, ...assessed],
     scenarios: {
       none: scenario("none"),
       standard: scenario("standard"),
@@ -139,6 +167,8 @@ export function toCustomerEstimate(
     materialsAvailable: result.materialsAvailable,
     premiumAvailable: result.premiumAvailable,
     hasPendingLabor: result.hasPendingLabor,
+    hasAssessmentLines: assessed.length > 0,
+    hasPricedLines: lines.length > 0,
     unpriced: result.unpricedMaterials.map((u) => ({
       label: u.label,
       note: u.note

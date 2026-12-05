@@ -377,6 +377,7 @@ export default function PrisestimatBuilder({
           help="Last ned estimatet som PDF, eller send det til oss og be om en gratis, uforpliktende befaring."
         >
           <div className="grid gap-12 lg:grid-cols-12">
+            {estimate.hasPricedLines ? (
             <div className="lg:col-span-7">
               <p className="eyebrow mb-6 text-ink/60">Last ned som PDF</p>
               <div className="grid gap-6 md:grid-cols-2">
@@ -417,7 +418,9 @@ export default function PrisestimatBuilder({
               {feedback && <p className="mt-4 text-sm text-ink/70">{feedback}</p>}
             </div>
 
-            <div className="lg:col-span-5">
+            ) : null}
+
+            <div className={estimate.hasPricedLines ? "lg:col-span-5" : "lg:col-span-8"}>
               <div className="border border-ink/20 p-6 md:p-8">
                 <p className="eyebrow mb-3 text-ink/60">Eller</p>
                 <p className="headline text-2xl md:text-3xl">
@@ -489,6 +492,23 @@ function EstimatePanel({
   if (!estimate) {
     return (
       <p className="eyebrow text-ink/50">Beregner …</p>
+    );
+  }
+
+  // Ingen linje kunne prises → vis forklaring, aldri «0 kr».
+  if (!estimate.hasPricedLines) {
+    return (
+      <div className="border border-ink/20 p-6 md:p-8">
+        <p className="eyebrow mb-3 text-ink/60">Pris vurderes etter befaring</p>
+        <p className="max-w-2xl text-ink/75">
+          Arbeidet du har lagt inn kan vi ikke prise automatisk — det må ses på
+          stedet. Be om en gratis, uforpliktende befaring, så får du et
+          skriftlig tilbud.
+        </p>
+        <a href="#steg-3" className="uline eyebrow mt-6 inline-flex min-h-[44px] items-center">
+          Be om befaring ↓
+        </a>
+      </div>
     );
   }
 
@@ -568,6 +588,14 @@ function EstimatePanel({
           </div>
         </div>
 
+        {estimate.hasAssessmentLines ? (
+          <p className="mt-4 border-l-2 border-ink/25 pl-4 text-sm text-ink/70">
+            Poster merket «Pris vurderes etter befaring» er ikke med i summen.
+            De prises etter en gratis befaring —{" "}
+            <a href="#steg-3" className="uline">be om befaring i steg 3</a>.
+          </p>
+        ) : null}
+
         {estimate.hasPendingLabor ? (
           <p className="mt-4 border-l-2 border-ink/25 pl-4 text-sm text-ink/70">
             En eller flere poster kan ikke beregnes automatisk ennå og er ikke
@@ -613,7 +641,11 @@ function EstimatePanel({
                       </span>
                     </>
                   }
-                  right={`${formatNok(l.laborExVat)} kr`}
+                  right={
+                    l.requiresAssessment
+                      ? "vurderes etter befaring"
+                      : `${formatNok(l.laborExVat)} kr`
+                  }
                 />
               ))}
               <BreakdownRow
@@ -631,9 +663,11 @@ function EstimatePanel({
                     <BreakdownRow
                       left={l.label}
                       right={
-                        l.materialExVat > 0
-                          ? `${formatNok(l.materialExVat)} kr`
-                          : "avklares"
+                        l.requiresAssessment
+                          ? "vurderes etter befaring"
+                          : l.materialExVat > 0
+                            ? `${formatNok(l.materialExVat)} kr`
+                            : "avklares"
                       }
                     />
                     {l.notIncluded.length > 0 ? (
@@ -870,7 +904,16 @@ function RowItem({
           </div>
         ) : null}
 
-        {line?.laborPending && line.pendingNote ? (
+        {line?.requiresAssessment ? (
+          <p className="mt-3 border-l-2 border-ink/40 pl-3 text-sm text-ink/75">
+            <span className="eyebrow mr-2 text-[0.6rem] text-ink/70 md:text-[0.68rem]">
+              Pris vurderes etter befaring
+            </span>
+            {line.pendingNote && line.pendingNote !== "Pris vurderes etter befaring." ? (
+              <span className="block md:inline">{line.pendingNote}</span>
+            ) : null}
+          </p>
+        ) : line?.laborPending && line.pendingNote ? (
           <p className="mt-2 text-xs text-ink/60">{line.pendingNote}</p>
         ) : null}
       </div>
@@ -910,15 +953,23 @@ function RowItem({
         </span>
         <div className="text-right text-base font-medium text-ink md:text-lg">
           <span className="float-left md:hidden">
-            {line && line.laborExVat > 0 ? (
+            {line?.requiresAssessment ? (
+              <span className="text-base">Befaring</span>
+            ) : line && line.laborExVat > 0 ? (
               <span className="text-xl">{formatNok(line.laborExVat)} kr</span>
             ) : (
               "—"
             )}
-            <span className="ml-2 text-xs font-normal text-ink/55">eks. mva</span>
+            {line?.requiresAssessment ? null : (
+              <span className="ml-2 text-xs font-normal text-ink/55">eks. mva</span>
+            )}
           </span>
           <span className="hidden md:inline">
-            {line && line.laborExVat > 0 ? `${formatNok(line.laborExVat)} kr` : "—"}
+            {line?.requiresAssessment
+              ? "Befaring"
+              : line && line.laborExVat > 0
+                ? `${formatNok(line.laborExVat)} kr`
+                : "—"}
           </span>
         </div>
       </div>
@@ -1219,7 +1270,11 @@ function SummaryModal({
                     {r.qty || "—"} {r.unit}
                   </td>
                   <td className="py-3 text-right font-medium">
-                    {l && l.laborExVat > 0 ? `${formatNok(l.laborExVat)} kr` : "—"}
+                    {l?.requiresAssessment
+                      ? "Befaring"
+                      : l && l.laborExVat > 0
+                        ? `${formatNok(l.laborExVat)} kr`
+                        : "—"}
                   </td>
                 </tr>
               );
@@ -1293,13 +1348,17 @@ function buildEnquiryPrefill({
     const l = byId.get(r.id);
     const label = r.matchName || r.name;
     const opts = l && l.chosenOptions.length > 0 ? ` [${l.chosenOptions.join(" · ")}]` : "";
-    lines.push(`• ${label}${opts} — ${r.qty || "?"} ${r.unit}`);
+    const assess = l?.requiresAssessment ? " (pris vurderes etter befaring)" : "";
+    lines.push(`• ${label}${opts} — ${r.qty || "?"} ${r.unit}${assess}`);
   }
 
-  if (estimate) {
+  if (estimate && estimate.hasPricedLines) {
     const active = estimate.scenarios[estimate.selectedTier];
     lines.push("");
     lines.push(`Materialvalg: ${MATERIAL_TIER_LABELS[estimate.selectedTier]}`);
+    if (estimate.hasAssessmentLines) {
+      lines.push("MERK: poster merket «pris vurderes etter befaring» er ikke med i summen.");
+    }
     if (estimate.hasPendingLabor) {
       lines.push(
         "MERK: én eller flere poster kunne ikke beregnes automatisk og er ikke med i summen."

@@ -1,8 +1,9 @@
 import { renderToBuffer } from "@react-pdf/renderer";
 import { NextResponse } from "next/server";
 import { EstimatePdf } from "@/server/pricing/estimatePdfDoc";
-import { calcTotals, formatNok, type EstimateInput } from "@/server/pricing/estimateCalc";
+import { calcTotals, formatNok, type EstimateInput, type EstimateRow } from "@/server/pricing/estimateCalc";
 import { resolveCatalogueId } from "@/server/pricing/catalogue";
+import { classifyLine } from "@/server/pricing/assessment";
 import { notifyLead } from "@/lib/notifyLead";
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -29,23 +30,42 @@ function buildInput(raw: unknown): EstimateInput | null {
     ? (req.materialTier as EstimateInput["materialTier"])
     : "none";
 
-  const rows = req.lines.flatMap((rawLine) => {
+  const rows = req.lines.flatMap((rawLine): EstimateRow[] => {
     if (typeof rawLine !== "object" || rawLine === null) return [];
     const l = rawLine as Record<string, unknown>;
     const entry =
       typeof l.catalogueId === "string" ? resolveCatalogueId(l.catalogueId) : undefined;
     const qty = Number(l.quantity);
     if (!Number.isFinite(qty) || qty < 0 || qty > 100_000) return [];
+    const description = typeof l.description === "string" ? l.description.slice(0, 200) : "";
+    const unitIn = typeof l.unit === "string" ? l.unit.slice(0, 8) : "m²";
+    // Samme regel som /api/estimate: enten en priset post, eller en linje
+    // som vurderes etter befaring. Aldri en stille null.
+    const kind = classifyLine(entry, description, unitIn);
+    if (!kind) return [];
+    if (kind.kind === "assessment") {
+      return [
+        {
+          id: String(l.id ?? "").slice(0, 64),
+          name: kind.label,
+          unit: kind.unit,
+          qty,
+          price: 0,
+          requiresAssessment: true,
+          assessmentNote: kind.note
+        }
+      ];
+    }
     return [
       {
         id: String(l.id ?? "").slice(0, 64),
-        name: entry?.name ?? String(l.description ?? "").slice(0, 200),
+        name: entry?.name ?? description,
         matchName: entry?.name,
         note: entry?.note,
-        unit: entry?.unit ?? String(l.unit ?? "m²").slice(0, 8),
+        unit: entry?.unit ?? unitIn,
         qty,
         price: 0,
-        workItemKey: entry?.workItemKey,
+        workItemKey: kind.entry.workItemKey,
         materialRecipeKey: entry?.materialRecipeKey,
         difficulty: l.difficulty as EstimateInput["rows"][number]["difficulty"],
         terraceConstruction:
@@ -142,6 +162,13 @@ export async function POST(req: Request) {
     .toLowerCase();
 
   const totalKr = `${formatNok(totals.total)} kr`;
+  const assessed = body.rows.filter((r) => r.requiresAssessment);
+  const assessedText =
+    assessed.length > 0
+      ? `Vurderes etter befaring (ikke med i summen): ${assessed
+          .map((r) => `${r.name} (${r.qty} ${r.unit})`)
+          .join(", ")}`
+      : null;
   const text = [
     `Ny henvendelse via nettsiden — prisestimat lastet ned.`,
     ``,
@@ -153,6 +180,7 @@ export async function POST(req: Request) {
     ``,
     `Estimert totalt: ${totalKr}`,
     `Antall poster:   ${entry.rowCount}`,
+    assessedText,
     ``,
     body.message ? `Prosjektbeskrivelse:\n${body.message}\n` : null,
     `PDF-en er vedlagt denne e-posten.`,
@@ -175,6 +203,7 @@ export async function POST(req: Request) {
         ${body.customerPhone ? `<tr><td style="padding:6px 0;color:#666">Telefon</td><td style="padding:6px 0"><a href="tel:${escape(body.customerPhone)}">${escape(body.customerPhone)}</a></td></tr>` : ""}
         ${body.customerPostal ? `<tr><td style="padding:6px 0;color:#666">Postnr.</td><td style="padding:6px 0">${escape(body.customerPostal)}</td></tr>` : ""}
         <tr><td style="padding:6px 0;color:#666">Poster</td><td style="padding:6px 0">${entry.rowCount}</td></tr>
+        ${assessedText ? `<tr><td style="padding:6px 0;color:#666;vertical-align:top">Befaring</td><td style="padding:6px 0">${escape(assessedText)}</td></tr>` : ""}
         <tr><td style="padding:12px 0;color:#666;border-top:1px solid #eee">Estimert totalt</td><td style="padding:12px 0;border-top:1px solid #eee;font-family:'Sorts Mill Goudy',Georgia,serif;font-size:22px">${totalKr}</td></tr>
       </table>
       ${body.message ? `<div style="margin-top:24px;padding:16px;border-left:2px solid #c9c4bc;white-space:pre-wrap">${escape(body.message)}</div>` : ""}

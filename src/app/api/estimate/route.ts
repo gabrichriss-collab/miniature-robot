@@ -16,7 +16,8 @@ import {
   type MaterialTier
 } from "@/lib/pricing/public";
 import { resolveCatalogueId } from "@/server/pricing/catalogue";
-import { toCustomerEstimate } from "@/server/pricing/toCustomerEstimate";
+import { toCustomerEstimate, type AssessmentLine } from "@/server/pricing/toCustomerEstimate";
+import { classifyLine } from "@/server/pricing/assessment";
 import type { EstimateLine } from "@/server/pricing/calculateEstimate";
 
 export const runtime = "nodejs";
@@ -123,6 +124,7 @@ export async function POST(req: Request) {
 
   const requestLines: EstimateRequestLine[] = [];
   const engineLines: Array<EstimateLine & { requestId: string }> = [];
+  const assessmentLines: AssessmentLine[] = [];
 
   for (const rawLine of input.lines) {
     if (typeof rawLine !== "object" || rawLine === null) {
@@ -161,19 +163,32 @@ export async function POST(req: Request) {
     requestLines.push(line);
 
     // Arbeidsnøkkel og oppskrift slås opp SERVERSIDE ut fra katalog-ID.
-    // Klienten får aldri oppgi dem.
-    if (!entry?.workItemKey) continue;
+    // Klienten får aldri oppgi dem. Linjer vi ikke kan prise hoppes IKKE
+    // over — de returneres som «vurderes etter befaring».
+    const kind = classifyLine(entry, line.description, line.unit);
+    if (!kind) continue;
+    if (kind.kind === "assessment") {
+      assessmentLines.push({
+        requestId: id,
+        label: kind.label,
+        unit: kind.unit,
+        quantity,
+        note: kind.note
+      });
+      continue;
+    }
+    const priced = kind.entry;
     engineLines.push({
       requestId: id,
-      workItemKey: entry.workItemKey,
-      materialRecipeKey: entry.materialRecipeKey,
-      label: entry.name,
-      unit: entry.unit,
+      workItemKey: priced.workItemKey,
+      materialRecipeKey: priced.materialRecipeKey,
+      label: priced.name,
+      unit: priced.unit,
       quantity,
       difficulty: line.difficulty,
       options: {
         terraceConstruction: line.terraceConstruction,
-        terraceFastening: line.terraceFastening ?? entry.terraceFastening,
+        terraceFastening: line.terraceFastening ?? priced.terraceFastening,
         terraceFoundation: line.terraceFoundation,
         ceilingType: line.ceilingType,
         partitionScope: line.partitionScope,
@@ -186,7 +201,8 @@ export async function POST(req: Request) {
     const estimate = toCustomerEstimate(
       requestLines,
       engineLines,
-      tier as MaterialTier
+      tier as MaterialTier,
+      assessmentLines
     );
     return NextResponse.json<EstimateResponse>(
       { ok: true, estimate },

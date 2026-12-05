@@ -1,4 +1,5 @@
 import type { CatalogueItem } from "./pricing/public";
+import { matchAssessmentRule } from "./pricing/assessment";
 
 /**
  * Oppslag fra fritekst til en post i prislista.
@@ -121,6 +122,15 @@ export function findBestMatch(
 ): CatalogueItem | null {
   const queryWords = tokenize(input);
   if (queryWords.length === 0) return null;
+
+  // Faste regler først: «takterrasse» og «takvindu» skal ALDRI lande på
+  // vanlig terrasse eller vindu i vegg, uansett hvordan ordene scorer.
+  // Se lib/pricing/assessment.ts.
+  const rule = matchAssessmentRule(input);
+  if (rule) {
+    const entry = catalogue.find((e) => e.name === rule.catalogueName);
+    if (entry) return entry;
+  }
 
   let bestMatch: CatalogueItem | null = null;
   let bestScore = 0;
