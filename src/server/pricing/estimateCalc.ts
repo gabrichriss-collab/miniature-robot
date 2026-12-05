@@ -50,6 +50,13 @@ export type EstimateRow = {
   workItemKey?: string;
   /** Egen materialoppskrift når posten avviker fra arbeidspostens. */
   materialRecipeKey?: string;
+  /**
+   * Linja vurderes etter befaring (se server/pricing/assessment.ts). Den
+   * har da ingen workItemKey og er ikke med i noen sum.
+   */
+  requiresAssessment?: boolean;
+  /** Kundevendt forklaring for linjer som vurderes etter befaring. */
+  assessmentNote?: string;
   difficulty?: DifficultyKey;
   /* ── Kun relevant for terrasseposter ── */
   terraceConstruction?: TerraceConstructionKey;

@@ -337,6 +337,41 @@ export const PRICE_DB: PriceEntry[] = [
     cat: "Tak"
   },
 
+  // Vurderes ALLTID etter befaring — ingen arbeidsnøkkel med vilje.
+  // Navnene må være like ASSESSMENT_RULES i src/lib/pricing/assessment.ts.
+  {
+    keywords: [
+      "takterrasse",
+      "takterasse",
+      "terrasse på taket",
+      "terrasse på tak",
+      "ny takterrasse",
+      "bygge takterrasse",
+      "omvendt tak"
+    ],
+    unit: "m²",
+    price: 0,
+    name: "Takterrasse",
+    note: "Tetting, isolasjon og bæring vurderes ved befaring",
+    cat: "Tak"
+  },
+  {
+    keywords: [
+      "takvindu",
+      "takvinduer",
+      "bytte takvindu",
+      "skifte takvindu",
+      "nytt takvindu",
+      "velux",
+      "ovenlys"
+    ],
+    unit: "stk",
+    price: 0,
+    name: "Takvindu",
+    note: "Beslag, tekking og ev. utveksling vurderes ved befaring",
+    cat: "Tak"
+  },
+
   // ── GULV ──────────────────────────────────────────────────────────
   {
     keywords: ["parkett", "tregulv", "heltre"],

@@ -66,6 +66,12 @@ export type CustomerEstimateLine = {
   pendingNote?: string;
   /** Valgene kunden gjorde, i klartekst — for kvittering i UI. */
   chosenOptions: string[];
+  /**
+   * Linja kan ikke prises automatisk og vurderes etter befaring. Beløpene
+   * er da 0 fordi linja IKKE er med i summen — ikke fordi den er gratis.
+   * Forklaringen står i `pendingNote`.
+   */
+  requiresAssessment: boolean;
 };
 
 export type CustomerScenario = {
@@ -88,6 +94,10 @@ export type CustomerEstimateSummary = {
   materialsAvailable: boolean;
   premiumAvailable: boolean;
   hasPendingLabor: boolean;
+  /** Minst én linje vurderes etter befaring og er ikke med i summen. */
+  hasAssessmentLines: boolean;
+  /** Minst én linje har faktisk fått en beregnet pris. */
+  hasPricedLines: boolean;
   /** Poster der materialkostnaden avklares senere. */
   unpriced: Array<{ label: string; note: string }>;
   vatPercent: number;
