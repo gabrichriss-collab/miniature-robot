@@ -23,7 +23,7 @@ const config: Config = {
       },
       fontFamily: {
         display: ["var(--font-display)", "Sorts Mill Goudy", "Cormorant Garamond", "Georgia", "serif"],
-        body: ["var(--font-body)", "Penumbra Std", "Cormorant Garamond", "Georgia", "serif"],
+        body: ["var(--font-body)", "system-ui", "sans-serif"],
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
       },
       letterSpacing: {
