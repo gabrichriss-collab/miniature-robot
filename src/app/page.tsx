@@ -42,7 +42,7 @@ export default function Home() {
   return (
     <>
       {/* 1. HERO */}
-      <section className="relative -mt-24 flex h-[100svh] w-full items-end overflow-hidden bg-ink text-bone">
+      <section data-hero className="relative -mt-24 flex h-[100svh] w-full items-end overflow-hidden bg-ink text-bone">
         {/* Grunnlag: tre-gradienten. Synes bare et kort oeyeblikk mens
             stillbildet laster, og er reserve hvis bildet ikke kommer.
             Lyskilden er forankret i PROSENT (78%/22%), ikke som en vinkel,
