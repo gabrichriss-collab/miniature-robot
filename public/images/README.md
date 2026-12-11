@@ -1,9 +1,5 @@
-# Hero + shared images
+# Shared images
 
-- `hero.jpg` — home page hero background (landscape photograph). Loaded
-  via CSS `background-image` inside the Ken Burns container in
-  `src/app/page.tsx`. Recommended: ~2400 px on the long side, sRGB,
-  ~80 % JPEG quality. If the file is missing, the underlying
-  wood-toned gradient still shows so the layout never breaks.
+The home page hero is a background video, not a photo — see `../videos/README.md`.
 
 Project photos live in `./projects/` — see the README there.
