@@ -2,38 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Penumbra Std is a licensed Adobe/Emigre face.
- * Drop the licensed .woff2 files into /public/fonts/ and this block will pick them up.
- * A serif fallback is loaded from Google Fonts in layout.tsx so the site remains
- * on-tone before the licensed font is in place.
- */
-/* SLÅTT AV TIL FILENE ER LASTET OPP.
-   Uten filene ber nettleseren om dem på hver sidevisning og får 404.
-   Legg .woff2-filene i /public/fonts/ og fjern kommentaren under —
-   --font-body nedenfor plukker dem opp automatisk.
-
-@font-face {
-  font-family: "Penumbra Std";
-  src: url("/fonts/PenumbraStd-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Penumbra Std";
-  src: url("/fonts/PenumbraStd-SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-*/
-
 :root {
-  /* --font-display is injected by next/font (Sorts_Mill_Goudy).
-     --font-body-fallback is injected by next/font (Cormorant_Garamond)
-     and used until the licensed Penumbra Std webfont is added. */
-  --font-body: "Penumbra Std", var(--font-body-fallback);
+  /* --font-display (Sorts Mill Goudy) og --font-body (Instrument Sans)
+     settes av next/font i layout.tsx. */
   --page-max: 88rem;
 
   /* --- Materialtokens: roeykfarget glass + filmkorn -------------------
@@ -74,7 +45,9 @@ body {
 }
 
 body {
-  font-family: var(--font-body), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Litt strammere enn standard, nærmere Season Sans. */
+  letter-spacing: -0.01em;
   font-size: 1.0625rem;
   line-height: 1.55;
   font-feature-settings: "ss01", "kern";
