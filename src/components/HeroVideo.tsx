@@ -110,14 +110,20 @@ export default function HeroVideo() {
       </div>
 
       {allowed ? (
-        <button
-          type="button"
-          onClick={() => setUserPaused((p) => !p)}
-          aria-pressed={userPaused}
-          className="absolute bottom-5 right-6 z-20 py-3 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone/70 transition-colors hover:text-bone md:right-10"
-        >
-          {userPaused ? "Spill av film" : "Pause film"}
-        </button>
+        // Knappen ligger i samme innholdsbredde som resten av hero-en, slik
+        // at høyrekanten flukter med «Få prisestimat» på brede skjermer.
+        <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 md:bottom-4">
+          <div className="mx-auto flex max-w-[var(--page-max)] justify-end px-6 md:px-10">
+            <button
+              type="button"
+              onClick={() => setUserPaused((p) => !p)}
+              aria-pressed={userPaused}
+              className="pointer-events-auto min-h-[44px] py-3 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone/70 transition-colors hover:text-bone"
+            >
+              {userPaused ? "Spill av film" : "Pause film"}
+            </button>
+          </div>
+        </div>
       ) : null}
     </>
   );
