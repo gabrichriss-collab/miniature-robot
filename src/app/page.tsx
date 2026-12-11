@@ -85,19 +85,21 @@ export default function Home() {
             På mobil stables det: intro over linja, overskrift, så knapp. */}
         <div className="relative z-10 mx-auto flex h-full w-full max-w-[var(--page-max)] flex-col px-6 pb-12 pt-28 md:px-10 md:pb-16 lg:pt-36">
           <div className="flex flex-1 flex-col justify-center">
-            <p className="rise rise-1 max-w-[23rem] text-[1.0625rem] leading-snug text-bone/75 md:ml-auto md:text-lg">
-              <span className="font-semibold text-bone">Tømrerarbeid i Bergen og Nordhordland.</span>{" "}
-              Rehabilitering, terrasser, tilbygg og kledning — planlagt sammen
-              med deg, og bygget for å vare.
+            <p className="rise rise-1 max-w-[27rem] text-[1.0625rem] leading-snug text-bone/85 md:ml-auto md:text-lg">
+              <span className="font-semibold text-bone">
+                Vi er spesielt opptatt av detaljene som ikke alltid er synlige
+                når prosjektet er ferdig — oppbygging, lufting, tetting,
+                materialvalg og gode overganger.
+              </span>{" "}
+              Det er der jobben avgjøres, og det er det som gir et hus lang
+              levetid.
             </p>
             <div aria-hidden className="rise rise-2 mt-6 h-px w-full bg-bone/30 md:mt-8" />
           </div>
 
           <div className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
-            <h1 className="headline rise rise-2 text-[clamp(2.25rem,5.2vw,5rem)] leading-[0.98]">
-              Forpliktet til perfeksjon.
-              <br />
-              For kommende generasjoner.
+            <h1 className="headline rise rise-2 text-[clamp(3rem,8vw,7.5rem)] leading-[0.95]">
+              Vi bygger i tre.
             </h1>
             <Link
               href="/prisestimat"
@@ -161,30 +163,6 @@ export default function Home() {
           </Link>
         </section>
       ) : null}
-
-      {/* 3. VI BYGGER I TRE — brand section */}
-      <section className="mx-auto max-w-[var(--page-max)] px-6 py-28 md:px-10 md:py-40">
-        <div className="grid gap-14 md:grid-cols-12">
-          <div className="md:col-span-10 md:col-start-2">
-            <h2 className="headline text-[clamp(2.25rem,5.5vw,4.75rem)]">
-              Vi bygger i tre.
-            </h2>
-            <p className="mt-10 max-w-2xl text-lg text-ink/80">
-              Vi er spesielt opptatt av detaljene som ikke alltid er synlige
-              når prosjektet er ferdig — oppbygging, lufting, tetting,
-              materialvalg og gode overganger. Det er der jobben avgjøres,
-              og det er det som gir et hus lang levetid.
-            </p>
-            <Link href="/om-oss" className="uline mt-10 inline-block eyebrow">
-              Om Tømrer Kawiche →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-[var(--page-max)] px-6 md:px-10">
-        <div className="rule" />
-      </div>
 
       {/* 4. SERVICES — Multiform-inspired horizontal slider */}
       <section className="py-28 md:py-40">
