@@ -85,7 +85,7 @@ export default function Home() {
             På mobil stables det: intro over linja, overskrift, så knapp. */}
         <div className="relative z-10 mx-auto flex h-full w-full max-w-[var(--page-max)] flex-col px-6 pb-12 pt-28 md:px-10 md:pb-16 lg:pt-36">
           <div className="flex flex-1 flex-col justify-center">
-            <p className="rise rise-1 max-w-[27rem] text-[1.0625rem] leading-snug text-bone/85 md:ml-auto md:text-lg">
+            <p className="rise rise-1 max-w-[24rem] text-[0.9375rem] leading-snug text-bone/85 md:ml-auto md:text-base">
               <span className="font-semibold text-bone">
                 Vi er spesielt opptatt av detaljene som ikke alltid er synlige
                 når prosjektet er ferdig — oppbygging, lufting, tetting,
@@ -98,12 +98,12 @@ export default function Home() {
           </div>
 
           <div className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
-            <h1 className="headline rise rise-2 text-[clamp(3rem,8vw,7.5rem)] leading-[0.95]">
+            <h1 className="headline rise rise-2 text-[clamp(2.5rem,5.8vw,5.25rem)] leading-[0.95]">
               Vi bygger i tre.
             </h1>
             <Link
               href="/prisestimat"
-              className="group rise rise-3 inline-flex shrink-0 items-center gap-5 bg-bone px-6 py-4 text-[0.95rem] text-ink press hover:bg-bone/85 md:mb-2"
+              className="group rise rise-3 inline-flex shrink-0 items-center gap-4 bg-bone px-5 py-3 text-[0.875rem] text-ink press hover:bg-bone/85 md:mb-2"
             >
               Få prisestimat
               <span aria-hidden className="transition-transform duration-500 ease-swoop group-hover:translate-x-1">
