@@ -82,12 +82,39 @@ export default function Home() {
         {/* Kornlag — ligger over baade bilde og skygge slik at de to
             smelter sammen til én flate i stedet for to. */}
         <div aria-hidden className="grain absolute inset-0" />
-        <div className="relative z-10 mx-auto flex h-full w-full max-w-[var(--page-max)] flex-col justify-end px-6 pb-16 md:px-10 md:pb-20">
-          <h1 className="headline rise rise-2 text-[clamp(2rem,5vw,4.75rem)]">
-            Forpliktet til perfeksjon.
-            <br />
-            For kommende generasjoner.
-          </h1>
+        {/* Innhold. Tre soner, som i referansen:
+            1. Midt: kort intro til høyre, stående på en tynn linje som går
+               over hele bredden. Linja deler bildet i to og gir hero-en et
+               rolig, redaksjonelt rammeverk.
+            2. Nede til venstre: overskriften.
+            3. Nede til høyre: én lys knapp med pil.
+            På mobil stables det: intro over linja, overskrift, så knapp. */}
+        <div className="relative z-10 mx-auto flex h-full w-full max-w-[var(--page-max)] flex-col px-6 pb-12 pt-28 md:px-10 md:pb-16 lg:pt-36">
+          <div className="flex flex-1 flex-col justify-center">
+            <p className="rise rise-1 max-w-[23rem] text-[1.0625rem] leading-snug text-bone/75 md:ml-auto md:text-lg">
+              <span className="font-semibold text-bone">Tømrerarbeid i Bergen og Nordhordland.</span>{" "}
+              Rehabilitering, terrasser, tilbygg og kledning — planlagt sammen
+              med deg, og bygget for å vare.
+            </p>
+            <div aria-hidden className="rise rise-2 mt-6 h-px w-full bg-bone/30 md:mt-8" />
+          </div>
+
+          <div className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
+            <h1 className="headline rise rise-2 text-[clamp(2.25rem,5.2vw,5rem)] leading-[0.98]">
+              Forpliktet til perfeksjon.
+              <br />
+              For kommende generasjoner.
+            </h1>
+            <Link
+              href="/prisestimat"
+              className="group rise rise-3 inline-flex shrink-0 items-center gap-5 bg-bone px-6 py-4 text-[0.95rem] text-ink press hover:bg-bone/85 md:mb-2"
+            >
+              Få prisestimat
+              <span aria-hidden className="transition-transform duration-500 ease-swoop group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+          </div>
         </div>
       </section>
 
