@@ -3,6 +3,7 @@ import { projects } from "@/data/projects";
 import FeaturedProjectsMosaic from "@/components/FeaturedProjectsMosaic";
 import ServicesSlider from "@/components/ServicesSlider";
 import UnderConstructionBanner from "@/components/UnderConstructionBanner";
+import HeroVideo from "@/components/HeroVideo";
 
 const processSteps = [
   {
@@ -42,29 +43,22 @@ export default function Home() {
     <>
       {/* 1. HERO */}
       <section className="relative -mt-24 flex h-[100svh] w-full items-end overflow-hidden bg-ink text-bone">
-        {/* Bildelag.
-            Legg hero.jpg i /public/images/ og sett tilbake
-            "url(/images/hero.jpg), " foran gradienten. Legg samtidig til
-            filter: "saturate(0.94) contrast(1.05)" paa dette laget — litt
-            dempet metning og kontrollert kontrast. Filteret er bevisst
-            IKKE paa naa: det ville kostet et eget komposittlag paa mobil
-            uten aa gjoere noe som helst med en ren CSS-gradient.
-
-            Gradienten er stemt mot materialene i profilen: groennsvart i
-            skyggen, varm tommer opp mot lyset. Lyskilden er lagt som en
-            radial-gradient forankret i PROSENT (78%/22%), ikke som en
-            vinkel. En vinklet gradient presser den varme enden ut av
-            bildet paa hoeye, smale mobilskjermer, og hero-en blir bare
-            brun; en forankret lyskilde holder seg paa plass i alle
-            formater. */}
+        {/* Grunnlag: tre-gradienten. Synes bare et kort oeyeblikk mens
+            stillbildet laster, og er reserve hvis bildet ikke kommer.
+            Lyskilden er forankret i PROSENT (78%/22%), ikke som en vinkel,
+            slik at den varme enden holder seg paa plass i alle formater. */}
         <div
           aria-hidden
-          className="kenburns absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0"
           style={{
             backgroundImage:
               "radial-gradient(125% 95% at 78% 20%, #8a7357 0%, #6a5741 22%, #453a2b 46%, #262219 72%, #15160f 100%)"
           }}
         />
+
+        {/* Bakgrunnsfilm (skog ovenfra) med stillbilde foran.
+            Se HeroVideo.tsx for redusert bevegelse, treg mobil og pause. */}
+        <HeroVideo />
 
         {/* Skyggelag. Retningsbestemt: tyngst nede der overskriften staar,
             lett oppe slik at hero-en ikke blir unoedig moerk. Vignetten
