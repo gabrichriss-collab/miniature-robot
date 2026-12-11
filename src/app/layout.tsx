@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Sorts_Mill_Goudy, Cormorant_Garamond } from "next/font/google";
+import { Sorts_Mill_Goudy, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -15,11 +15,15 @@ const display = Sorts_Mill_Goudy({
   display: "swap"
 });
 
-const body = Cormorant_Garamond({
+/* Brødtekst: Instrument Sans (SIL Open Font License — fri for kommersiell
+   bruk). next/font laster den ned ved bygg og serverer den fra vårt eget
+   domene, så besøkende sender ingen forespørsler til Google. Valgt som
+   gratis erstatning for Season Sans. */
+const body = Instrument_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-body-fallback",
+  variable: "--font-body",
   display: "swap"
 });
 
