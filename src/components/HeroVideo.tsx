@@ -24,7 +24,8 @@ import { useEffect, useRef, useState } from "react";
  *
  * TILGJENGELIGHET
  * WCAG 2.2.2 krever at bevegelse som varer over 5 s kan stoppes. Derfor
- * er det en liten pauseknapp nederst til hoeyre. Filmen pauser ogsaa av
+ * finnes en pauseknapp nederst til hoeyre — usynlig til den faar
+ * tastaturfokus. Filmen pauser ogsaa av
  * seg selv naar hero-en er rullet ut av syne, for aa spare batteri.
  */
 export default function HeroVideo() {
@@ -110,15 +111,18 @@ export default function HeroVideo() {
       </div>
 
       {allowed ? (
-        // Knappen ligger i samme innholdsbredde som resten av hero-en, slik
-        // at høyrekanten flukter med «Få prisestimat» på brede skjermer.
+        // Knappen er SKJULT for mus og berøring (eiers ønske: ingen synlig
+        // pauseknapp i hero-en). Den finnes fortsatt for tastatur- og
+        // skjermleserbrukere og dukker opp når den får fokus med Tab —
+        // WCAG 2.2.2 krever at bevegelse over 5 s kan stoppes. Redusert
+        // bevegelse i systemet gir uansett bare stillbildet.
         <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 md:bottom-4">
           <div className="mx-auto flex max-w-[var(--page-max)] justify-end px-6 md:px-10">
             <button
               type="button"
               onClick={() => setUserPaused((p) => !p)}
               aria-pressed={userPaused}
-              className="pointer-events-auto min-h-[44px] py-3 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone/70 transition-colors hover:text-bone"
+              className="sr-only pointer-events-auto font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone focus-visible:not-sr-only focus-visible:min-h-[44px] focus-visible:bg-ink/60 focus-visible:px-4 focus-visible:py-3 focus-visible:outline focus-visible:outline-1 focus-visible:outline-bone/60"
             >
               {userPaused ? "Spill av film" : "Pause film"}
             </button>
