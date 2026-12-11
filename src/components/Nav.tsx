@@ -18,22 +18,46 @@ export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  /** Har hero-en (forsidens film) passert under headeren? */
+  const [pastHero, setPastHero] = useState(false);
 
   const hasDarkHero = DARK_HERO_ROUTES.has(pathname ?? "/");
-  const overDark = (hasDarkHero && !scrolled) || open;
 
-  /* Roeykglass legges KUN paa headeren naar den faktisk ligger oppaa
-     hero-fotografiet — altsaa paa forsiden, foer scroll, og ikke naar
-     menyoverlegget er aapent (da eier overlegget flaten). Alle andre
-     sider beholder den eksisterende oppfoerselen. */
-  const overHero = hasDarkHero && !scrolled && !open;
+  /* FORSIDEN HAR TRE TILSTANDER (etter eiers referanse):
+       1. Øverst (ikke scrollet): ingen flate, ingen kant — bare ordmerke
+          og lenker rett på filmen. Hero-en får hele skjermen.
+       2. Scrollet, men fortsatt over hero-en: den kjente røykglass-
+          headeren kommer inn.
+       3. Forbi hero-en: lys flate med mørk tekst, som før, slik at den
+          er lesbar over de kremfargede seksjonene.
+     Alle andre sider beholder oppførselen de hadde. */
+  const atHeroTop = hasDarkHero && !scrolled && !open;
+  const overHero = hasDarkHero && scrolled && !pastHero && !open;
+  const overDark = (hasDarkHero && !pastHero) || open;
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      // Hero-en er merket med data-hero. Den regnes som passert når
+      // bunnen har gått under headerens underkant.
+      const hero = document.querySelector("[data-hero]");
+      const header = document.querySelector("header");
+      if (!hero || !header) {
+        setPastHero(true);
+        return;
+      }
+      setPastHero(
+        hero.getBoundingClientRect().bottom <= header.getBoundingClientRect().height
+      );
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
@@ -48,7 +72,7 @@ export default function Nav() {
      saa vidt under WCAG AA (4,5:1) for smaa versaler; 90 % gir 5,1:1.
      Aa gjoere glasset moerkere i stedet ville gjort det til en moerk bjelke
      fremfor en gjennomskinnelig flate. */
-  const linkColor = overHero
+  const linkColor = overHero || atHeroTop
     ? "text-bone/90 hover:text-bone"
     : overDark
       ? "text-bone/80 hover:text-bone"
@@ -58,12 +82,12 @@ export default function Nav() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-500 ease-swoop ${
-          open
+          open || atHeroTop
             ? "border-transparent bg-transparent"
-            : scrolled
-              ? "border-ink/15 bg-bone/85 backdrop-blur-md"
-              : overHero
-                ? "glass glass-edge"
+            : overHero
+              ? "glass glass-edge"
+              : scrolled
+                ? "border-ink/15 bg-bone/85 backdrop-blur-md"
                 : "border-ink/15 bg-transparent"
         }`}
       >
@@ -169,7 +193,9 @@ export default function Nav() {
             <Link
               href="/kontakt?type=tilbud"
               className={`group inline-flex items-center gap-3 border px-5 py-3 eyebrow press transition-colors duration-500 ease-swoop ${
-                overHero
+                atHeroTop
+                  ? "border-bone/70 text-bone hover:bg-bone hover:text-ink"
+                  : overHero
                   ? "glass border-bone/70 text-bone hover:bg-bone hover:text-ink"
                   : overDark
                     ? "border-bone text-bone hover:bg-bone hover:text-ink"
