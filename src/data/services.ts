@@ -262,9 +262,8 @@ export const services: Service[] = [
       }
     ],
     gradient: "linear-gradient(150deg,#1c1a17 0%,#3a3128 50%,#6b5b46 100%)",
-    // Legg filen i /public/images/services/vinduer-dorer.jpg og fjern kommentaren:
-    // image: "/images/services/vinduer-dorer.jpg",
-    imageAlt: "Hvite vinduer montert i trekledd bolig"
+    image: "/images/services/tomrer-kawiche-vinduer-dorer.jpg",
+    imageAlt: "Soverom med høye vinduer i tre og utsikt mot skogen"
   },
   {
     slug: "innvendig",
