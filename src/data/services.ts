@@ -215,9 +215,8 @@ export const services: Service[] = [
       }
     ],
     gradient: "linear-gradient(150deg,#171614 0%,#3d3830 50%,#8a8377 100%)",
-    // Legg filen i /public/images/services/fasade.jpg og fjern kommentaren:
-    // image: "/images/services/fasade.jpg",
-    imageAlt: "Moderne fasade med mørk stående trekledning"
+    image: "/images/services/tomrer-kawiche-fasade.jpg",
+    imageAlt: "Fasade med brun stående trekledning, vindu og plantekasse i tre"
   },
   {
     slug: "vinduer-og-dorer",
