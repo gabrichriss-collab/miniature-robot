@@ -203,7 +203,7 @@ export default function Home() {
               </p>
               <p className="mx-auto mt-6 max-w-md text-bone/75">
                 Vi jobber nå med å samle og publisere ferdige prosjekter fra
-                Bergen, Nordhordland og omegn. Ta gjerne kontakt for
+                Bergen og omegn. Ta gjerne kontakt for
                 referanser i mellomtiden.
               </p>
               <Link

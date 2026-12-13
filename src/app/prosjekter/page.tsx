@@ -85,8 +85,8 @@ export default function ProsjekterPage() {
               Prosjektbilder legges ut fortløpende
             </p>
             <p className="mx-auto mt-6 max-w-md text-ink/70">
-              Vi jobber nå med å publisere ferdige prosjekter fra Bergen,
-              Nordhordland og omegn. I mellomtiden kan du be om referanser
+              Vi jobber nå med å publisere ferdige prosjekter fra Bergen og
+              omegn. I mellomtiden kan du be om referanser
               direkte.
             </p>
             <Link
