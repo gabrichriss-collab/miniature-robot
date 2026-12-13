@@ -60,7 +60,7 @@ export default function OmOssPage() {
           <div className="md:col-span-8 space-y-6 text-lg text-ink/85">
             <p>
               Gabriel Kawiche er tømreren bak firmaet. Han tar oppdrag i
-              Bergen, Nordhordland og omegn — fra mindre snekkerarbeid til
+              Bergen og omegn — fra mindre snekkerarbeid til
               tilbygg og rehabilitering.
             </p>
             <p>

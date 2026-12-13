@@ -47,7 +47,7 @@ export default function KontaktPage({
             <div>
               <p className="eyebrow mb-4 text-ink/60">Vi jobber i</p>
               <p className="text-lg text-ink/85">
-                Bergen, Nordhordland og omegn.
+                Bergen og omegn.
               </p>
             </div>
             <div>
