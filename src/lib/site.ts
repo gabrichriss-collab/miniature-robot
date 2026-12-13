@@ -26,11 +26,10 @@ export const site = {
   // Primær geografi brukt i copy og strukturerte data
   areasServed: [
     "Bergen",
-    "Nordhordland",
     "Alver",
     "Osterøy",
     "Åsane",
     "Vestland"
   ],
-  positioning: "Bergen, Nordhordland og omegn"
+  positioning: "Bergen og omegn"
 } as const;

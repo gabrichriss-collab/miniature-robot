@@ -30,11 +30,11 @@ const body = Instrument_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://tomrerkawiche.no"),
   title: {
-    default: "Tømrer Kawiche | Tømrer i Bergen og Nordhordland",
+    default: "Tømrer Kawiche | Tømrer i Bergen og omegn",
     template: "%s · Tømrer Kawiche"
   },
   description:
-    "Tømrer Kawiche utfører rehabilitering, terrasse, tilbygg, kledning, vinduer, dører og innvendig tømrerarbeid i Bergen, Nordhordland og omegn.",
+    "Tømrer Kawiche utfører rehabilitering, terrasse, tilbygg, kledning, vinduer, dører og innvendig tømrerarbeid i Bergen og omegn.",
   keywords: [
     "tømrer Bergen",
     "snekker Bergen",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     "skifte kledning Bergen",
     "kledning Bergen",
     "bytte vinduer Bergen",
-    "tømrer Nordhordland",
+    "tømrer Bergen og omegn",
     "tømrer Alver",
     "tømrer Åsane"
   ],
@@ -61,15 +61,15 @@ export const metadata: Metadata = {
     locale: "nb_NO",
     url: "https://tomrerkawiche.no",
     siteName: "Tømrer Kawiche",
-    title: "Tømrer Kawiche | Tømrer i Bergen og Nordhordland",
+    title: "Tømrer Kawiche | Tømrer i Bergen og omegn",
     description:
-      "Tømrer Kawiche utfører rehabilitering, terrasse, tilbygg, kledning, vinduer, dører og innvendig tømrerarbeid i Bergen, Nordhordland og omegn."
+      "Tømrer Kawiche utfører rehabilitering, terrasse, tilbygg, kledning, vinduer, dører og innvendig tømrerarbeid i Bergen og omegn."
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tømrer Kawiche | Tømrer i Bergen og Nordhordland",
+    title: "Tømrer Kawiche | Tømrer i Bergen og omegn",
     description:
-      "Tømrer Kawiche utfører rehabilitering, terrasse, tilbygg, kledning, vinduer, dører og innvendig tømrerarbeid i Bergen, Nordhordland og omegn."
+      "Tømrer Kawiche utfører rehabilitering, terrasse, tilbygg, kledning, vinduer, dører og innvendig tømrerarbeid i Bergen og omegn."
   },
   robots: {
     index: true,
