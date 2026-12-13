@@ -15,7 +15,7 @@ enforced by `src/data/services.ts` — do not swap the files.**
 | `tilbygg.jpg` | Tilbygg | Moderne tilbygg i tre med store glassdører og terrasse |
 | `terrasse-uterom.jpg` | Terrasse & uterom | Terrasse i tre med glassrekkverk og utsikt |
 | `tomrer-kawiche-fasade.jpg` | Fasade | Fasade med brun stående trekledning, vindu og plantekasse i tre |
-| `vinduer-dorer.jpg` | Vinduer & dører | Hvite vinduer montert i trekledd bolig |
+| `tomrer-kawiche-vinduer-dorer.jpg` | Vinduer & dører | Soverom med høye vinduer i tre og utsikt mot skogen |
 | `tomrer-kawiche-innvendig.jpg` | Innvendig | Lys stue med grå sofa, plante og rundt sidebord i tre |
 
 ## Format notes
