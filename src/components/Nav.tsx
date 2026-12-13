@@ -96,18 +96,14 @@ export default function Nav() {
           menymerke hoeyre. Desktop (lg+): flex-rad — ordmerke venstre,
           nav hoeyre, noeyaktig som foer.
 
-          Ordmerket er ABSOLUTT sentrert paa mobil og nettbrett, ikke
-          plassert i en rutenettkolonne. Grunnen: Prisestimat-knappen er
-          131,7 px og menymerket 60 px. Med [1fr auto 1fr] kan ikke
-          1fr-kolonnene bli like naar den ene sidens innhold er bredere
-          enn kolonnens andel — maalt skjoev det ordmerket 12,3 px ut av
-          midten paa 375 px. Absolutt sentrering er uavhengig av hvor
-          brede kontrollene er, og gir 0 px avvik paa alle bredder.
+          Ordmerket stod tidligere ABSOLUTT sentrert paa mobil. Etter at
+          det ble lagt paa en linje (des. 2026) er det for bredt til det
+          paa 360 px, saa det staar naa i flyten og sentreres i rommet
+          mellom Prisestimat-knappen og menymerket. Se ordmerket under.
 
-          Paa lg gaar ordmerket tilbake i flyten, og justify-between gir
-          ordmerke venstre / nav hoeyre noeyaktig som foer.
+          Paa lg gir justify-between ordmerke venstre / nav hoeyre.
         */}
-        <div className="relative mx-auto flex h-16 max-w-[var(--page-max)] items-center justify-between px-6 lg:h-24 lg:px-10">
+        <div className="relative mx-auto flex h-14 max-w-[var(--page-max)] items-center justify-between px-6 lg:h-[4.5rem] lg:px-10">
           {/* Prisestimat — VENSTRE kolonne paa mobil og nettbrett.
 
               Stylingen er GJENOPPRETTET noeyaktig slik den var i 77fbe8c,
@@ -136,21 +132,22 @@ export default function Nav() {
               <span className="hidden min-[400px]:inline">Få </span>Prisestimat
           </Link>
 
-          {/* Ordmerke — MIDTKOLONNEN. Skriftgraden er tatt ned fra
-              1,6rem til 1,15rem paa mobil (1,25rem fra sm) saa merket
-              leser som en signatur og ikke som headerens tyngste
-              element. Desktop beholder 2,25rem uroert. */}
+          {/* Ordmerke — begge navnene paa EN linje ("Tømrer Kawiche").
+              Eier ba om mindre logo og lavere meny (des. 2026).
+              Paa mobil staar merket midt i rommet MELLOM Prisestimat-
+              knappen og menymerket (flex-1), ikke absolutt sentrert:
+              paa en linje er merket ca. 115 px bredt, og paa 360 px ville
+              et sant sentrert merke gaatt inn i Prisestimat-knappen.
+              Desktop: 1,25rem fra lg og 1,6rem fra xl (var 2,25rem paa to
+              linjer). Paa 1024 px er lenkeraden 770 px bred, saa 1,6rem
+              ville presset merket helt inntil "Tjenester". */}
           <Link
             href="/"
             aria-label="Tømrer Kawiche — Hjem"
-            className={`headline absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col text-center leading-[0.86] tracking-tight transition-colors duration-500 ease-swoop lg:static lg:translate-x-0 lg:translate-y-0 lg:text-left ${textColor}`}
+            className={`headline mx-3 flex min-w-0 flex-1 items-baseline justify-center gap-[0.3em] whitespace-nowrap text-[1.05rem] leading-none tracking-tight transition-colors duration-500 ease-swoop sm:text-[1.15rem] lg:mx-0 lg:flex-none lg:shrink-0 lg:justify-start lg:text-[1.25rem] xl:text-[1.6rem] ${textColor}`}
           >
-            <span className="text-[1.15rem] sm:text-[1.25rem] lg:text-[2.25rem]">
-              Tømrer
-            </span>
-            <span className="text-[1.15rem] sm:text-[1.25rem] lg:text-[2.25rem]">
-              Kawiche
-            </span>
+            <span>Tømrer</span>
+            <span>Kawiche</span>
           </Link>
 
           {/* Menymerke — HOEYRE kolonne paa mobil og nettbrett.
