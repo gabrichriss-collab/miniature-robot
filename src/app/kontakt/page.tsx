@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Kontakt",
   description:
-    "Send en forespørsel til Tømrer Kawiche — vi svarer innen én virkedag og kommer gjerne på befaring i Bergen, Nordhordland og omegn."
+    "Send en forespørsel til Tømrer Kawiche — vi svarer innen én virkedag og kommer gjerne på befaring i Bergen og omegn."
 };
 
 export default function KontaktPage({

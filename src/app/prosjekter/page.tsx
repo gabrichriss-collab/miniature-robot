@@ -6,7 +6,7 @@ import { projects } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Prosjekter",
   description:
-    "Utvalgte prosjekter fra Tømrer Kawiche i Bergen, Nordhordland og omegn."
+    "Utvalgte prosjekter fra Tømrer Kawiche i Bergen og omegn."
 };
 
 const patterns = [

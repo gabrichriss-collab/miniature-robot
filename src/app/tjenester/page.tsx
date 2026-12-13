@@ -6,7 +6,7 @@ import { services } from "@/data/services";
 export const metadata: Metadata = {
   title: "Tjenester",
   description:
-    "Rehabilitering, tilbygg, terrasse, fasade, vinduer og innvendige arbeider i Bergen, Nordhordland og omegn."
+    "Rehabilitering, tilbygg, terrasse, fasade, vinduer og innvendige arbeider i Bergen og omegn."
 };
 
 export default function TjenesterPage() {
