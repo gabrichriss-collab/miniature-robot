@@ -16,7 +16,7 @@ enforced by `src/data/services.ts` — do not swap the files.**
 | `terrasse-uterom.jpg` | Terrasse & uterom | Terrasse i tre med glassrekkverk og utsikt |
 | `fasade.jpg` | Fasade | Moderne fasade med mørk stående trekledning |
 | `vinduer-dorer.jpg` | Vinduer & dører | Hvite vinduer montert i trekledd bolig |
-| `innvendig.jpg` | Innvendig | Innvendig tømrerarbeid med spilevegg og spesialtilpasset entré |
+| `tomrer-kawiche-innvendig.jpg` | Innvendig | Lys stue med grå sofa, plante og rundt sidebord i tre |
 
 ## Format notes
 

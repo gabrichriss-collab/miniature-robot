@@ -311,8 +311,7 @@ export const services: Service[] = [
       }
     ],
     gradient: "linear-gradient(150deg,#14110e 0%,#3a2b1e 50%,#8a6a3f 100%)",
-    // Legg filen i /public/images/services/innvendig.jpg og fjern kommentaren:
-    // image: "/images/services/innvendig.jpg",
-    imageAlt: "Innvendig tømrerarbeid med spilevegg og spesialtilpasset entré"
+    image: "/images/services/tomrer-kawiche-innvendig.jpg",
+    imageAlt: "Lys stue med grå sofa, plante og rundt sidebord i tre"
   }
 ];
