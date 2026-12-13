@@ -167,9 +167,9 @@ export const services: Service[] = [
       }
     ],
     gradient: "linear-gradient(150deg,#1e1712 0%,#5a3d28 50%,#b58a5f 100%)",
-    // Legg filen i /public/images/services/terrasse-uterom.jpg og fjern kommentaren:
-    // image: "/images/services/terrasse-uterom.jpg",
-    imageAlt: "Terrasse i tre med glassrekkverk og utsikt"
+    image: "/images/services/tomrer-kawiche-terrasse.jpg",
+    imagePosition: "62% center",
+    imageAlt: "Ny terrasse i tre med spilerekkverk og planter"
   },
   {
     slug: "fasade",

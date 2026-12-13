@@ -13,7 +13,7 @@ enforced by `src/data/services.ts` — do not swap the files.**
 |---|---|---|
 | `rehabilitering.jpg` | Rehabilitering | Rehabilitering av trehus med stillas og utskifting av kledning |
 | `tilbygg.jpg` | Tilbygg | Moderne tilbygg i tre med store glassdører og terrasse |
-| `terrasse-uterom.jpg` | Terrasse & uterom | Terrasse i tre med glassrekkverk og utsikt |
+| `tomrer-kawiche-terrasse.jpg` | Terrasse & uterom | Ny terrasse i tre med spilerekkverk og planter |
 | `tomrer-kawiche-fasade.jpg` | Fasade | Fasade med brun stående trekledning, vindu og plantekasse i tre |
 | `tomrer-kawiche-vinduer-dorer.jpg` | Vinduer & dører | Soverom med høye vinduer i tre og utsikt mot skogen |
 | `tomrer-kawiche-innvendig.jpg` | Innvendig | Lys stue med grå sofa, plante og rundt sidebord i tre |
