@@ -3,6 +3,24 @@
 @tailwind utilities;
 
 :root {
+  /* --- Fargetokens: hvitt designsystem (des. 2026) ------------------
+     Én kilde for alle farger i det nye systemet. Verdiene er RGB-kanaler
+     uten rgb(), slik at Tailwind kan legge paa opasitet
+     (tailwind.config.ts: paper, charcoal, surface, line, muted, forest,
+     night). Endre en farge HER, ikke i komponentene.
+
+     Kontrast mot hvitt (#fff), maalt:
+       charcoal #171918  17,6:1
+       muted    #626763   5,8:1  (AA for broedtekst; 5,3:1 paa surface)
+       forest   #303c35  11,5:1  */
+  --c-paper: 255 255 255;    /* #ffffff hovedbakgrunn */
+  --c-charcoal: 23 25 24;    /* #171918 hovedtekst, hovedknapper */
+  --c-surface: 245 246 245;  /* #f5f6f5 sekundaer flate */
+  --c-line: 230 232 230;     /* #e6e8e6 linjer og rammer */
+  --c-muted: 98 103 99;      /* #626763 sekundaertekst */
+  --c-forest: 48 60 53;      /* #303c35 dyp groenn aksent */
+  --c-night: 23 25 24;       /* #171918 moerke seksjoner */
+
   /* --font-display (Sorts Mill Goudy) og --font-body (Instrument Sans)
      settes av next/font i layout.tsx. */
   --page-max: 88rem;
@@ -78,6 +96,55 @@ h3 {
   height: 1px;
   background: currentColor;
   opacity: 0.15;
+}
+
+/* --- Hvitt designsystem: sider som er tatt i bruk -------------------
+   FASE 1: Bare forsiden har gaatt over til hvitt. Den er merket med
+   data-theme="white" i page.tsx, og da blir hele siden hvit (ogsaa
+   luften under innholdet paa mobil, over handlingsmenyen). Undersidene
+   beholder den gamle kremfargen til fase 2 er godkjent. Naar alle
+   sidene er over, flyttes dette til html/body over og regelen slettes. */
+html:has([data-theme="white"]),
+html:has([data-theme="white"]) body {
+  background: rgb(var(--c-paper));
+  color: rgb(var(--c-charcoal));
+}
+
+/* Seksjonsoverskrift. Én stoerrelse for alle hovedseksjoner, slik at
+   forsiden faar et jevnt hierarki i stedet for fem litt ulike clamp()-
+   verdier. Vokser jevnt fra 2,5rem (mobil) til 4,75rem (stor skjerm). */
+.section-title {
+  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+/* Ingress under en seksjonsoverskrift. Maks ca. 65 tegn per linje, og
+   charcoal paa 82 % (ca. 10:1 mot hvitt) — tydelig, ikke lys graa. */
+.lede {
+  max-width: 38rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: rgb(var(--c-charcoal) / 0.82);
+  text-wrap: pretty;
+}
+@media (min-width: 768px) {
+  .lede {
+    font-size: 1.1875rem;
+  }
+}
+
+/* Synlig tastaturfokus i det hvite systemet. currentColor gjoer at
+   ringen er moerk paa hvitt og lys paa moerke flater og foto. */
+[data-theme="white"] a:focus-visible,
+[data-theme="white"] button:focus-visible,
+header a:focus-visible,
+header button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 /* Hamburger overlay animation */

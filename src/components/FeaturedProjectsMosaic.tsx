@@ -42,7 +42,7 @@ export default function FeaturedProjectsMosaic({
             aspectRatio: i % 3 === 0 ? "4 / 3" : "5 / 4",
             transitionDelay: revealed ? `${i * 80}ms` : "0ms"
           }}
-          className={`reveal group relative block overflow-hidden ${
+          className={`reveal group relative block overflow-hidden text-paper ${
             i % 3 === 0
               ? "md:col-span-7 md:row-span-2"
               : "md:col-span-5"
@@ -62,16 +62,16 @@ export default function FeaturedProjectsMosaic({
           />
           <div
             aria-hidden
-            className="noise absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"
+            className="noise absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent"
           />
           <div className="relative z-10 flex h-full flex-col justify-end p-6 md:p-10">
-            <p className="eyebrow text-bone/70">
+            <p className="eyebrow text-paper/75">
               {p.category} · {p.year}
             </p>
             <h3 className="headline mt-3 text-3xl md:text-5xl">
               {p.title}
             </h3>
-            <p className="mt-2 text-bone/70">{p.location}</p>
+            <p className="mt-2 text-paper/75">{p.location}</p>
           </div>
         </Link>
       ))}
