@@ -79,10 +79,6 @@ export default function Home() {
         {/* pb-24 under lg: handlingsmenyen nederst paa mobil/nettbrett
             (ca. 53 px) skal ikke dekke knappene. */}
         <div className="relative z-10 mx-auto w-full max-w-[var(--page-max)] px-6 pb-24 md:px-10 lg:pb-14">
-          <p className="fade-in label mb-6 flex items-center gap-3 text-paper/85 md:mb-8" style={{ animationDelay: "200ms" }}>
-            <span aria-hidden className="h-px w-8 bg-paper/60" />
-            Tømrer i Bergen og omegn
-          </p>
           <h1 className="display t-hero">
             <span className="line-mask">
               <span style={{ animationDelay: "250ms" }}>Vi bygger i tre.</span>
