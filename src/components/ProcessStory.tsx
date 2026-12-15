@@ -22,11 +22,26 @@ import { useEffect, useRef, useState } from "react";
  */
 
 const STAGES = [
-  { t: "Vi lytter.", b: "Vi starter med dine behov, ønsker og rammene for prosjektet." },
-  { t: "Vi planlegger.", b: "Vi går gjennom løsninger, materialvalg og viktige konstruksjonsdetaljer." },
-  { t: "Vi gir tilbud.", b: "Du får en tydelig beskrivelse av arbeidet og et skriftlig tilbud." },
-  { t: "Vi bygger.", b: "Vi utfører arbeidet med fokus på kvalitet, kommunikasjon og detaljer." },
-  { t: "Vi overleverer.", b: "Vi gjennomgår resultatet og avslutter med avtalt dokumentasjon." }
+  {
+    t: "Vi kommer på befaring.",
+    b: "Vi ser på prosjektet sammen med deg, lytter til ønskene dine og vurderer hvilke muligheter som finnes."
+  },
+  {
+    t: "Vi finner en god løsning.",
+    b: "Du får råd om materialer, utførelse og praktiske valg, med forklaringer på hva vi anbefaler og hvorfor."
+  },
+  {
+    t: "Du får et skriftlig tilbud.",
+    b: "Vi beskriver arbeidet og kostnadene, slik at du har et tydelig grunnlag før du bestemmer deg."
+  },
+  {
+    t: "Vi utfører arbeidet.",
+    b: "Du får vite hvordan arbeidet er planlagt. Hvis noe uventet dukker opp underveis, tar vi det opp med deg før vi går videre med endringer som krever avklaring."
+  },
+  {
+    t: "Vi går gjennom resultatet.",
+    b: "Når arbeidet er ferdig, går vi som hovedregel gjennom det sammen med deg og overleverer dokumentasjonen som er avtalt."
+  }
 ];
 
 function Heading() {
@@ -34,8 +49,12 @@ function Heading() {
     <>
       <p className="text-[0.9375rem] text-muted">Slik jobber vi</p>
       <h2 className="display t-section mt-3 max-w-[14ch] md:mt-4">
-        Fra idé til ferdig resultat.
+        Fra første prat til ferdig jobb.
       </h2>
+      <p className="mt-4 max-w-[26rem] text-[1rem] leading-relaxed text-muted md:mt-5">
+        Ingen hus er helt like. Derfor begynner vi med å forstå hva du ønsker å
+        få til, før vi finner ut hvordan arbeidet best kan gjennomføres.
+      </p>
     </>
   );
 }

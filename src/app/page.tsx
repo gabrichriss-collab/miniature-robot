@@ -16,10 +16,22 @@ import Reveal from "@/components/Reveal";
    .serif-accent, .t-*) og bevegelse (.line-mask, .rv). */
 
 const craftDetails = [
-  { k: "Skjøter", b: "Presise treskjøter der de vises, skjulte innfestinger der de ikke skal vises." },
-  { k: "Lufting", b: "Riktig luftespalte bak kledning og over isolasjon — huset må puste." },
-  { k: "Tetting", b: "Vindsperre og dampsperre uten hull. Vannbrett som leder vann bort fra konstruksjon." },
-  { k: "Overganger", b: "Der gammelt møter nytt — foringer, gerikter og beslag som holder over tid." }
+  {
+    k: "Skjøter",
+    b: "Gode tilpasninger, gjennomtenkte innfestinger og pene avslutninger. Små detaljer som påvirker både uttrykket og resultatet."
+  },
+  {
+    k: "Lufting",
+    b: "Bak kledningen må fukt kunne tørke ut. Riktig lufting og oppbygging bidrar til å beskytte konstruksjonen gjennom skiftende vær og årstider."
+  },
+  {
+    k: "Tetting",
+    b: "Vindsperrer, beslag og overganger må utføres riktig. Vann skal ledes bort, og konstruksjonen skal beskyttes mot fukt og trekk."
+  },
+  {
+    k: "Overganger",
+    b: "Når nytt møter gammelt, krever det ekstra omtanke. Materialer, nivåer og detaljer må tilpasses slik at helheten fungerer – både teknisk og visuelt."
+  }
 ];
 
 function Arrow() {
@@ -69,7 +81,7 @@ export default function Home() {
         <div className="relative z-10 mx-auto w-full max-w-[var(--page-max)] px-6 pb-24 md:px-10 lg:pb-14">
           <p className="fade-in label mb-6 flex items-center gap-3 text-paper/85 md:mb-8" style={{ animationDelay: "200ms" }}>
             <span aria-hidden className="h-px w-8 bg-paper/60" />
-            Forpliktet til perfeksjon
+            Tømrer i Bergen og omegn
           </p>
           <h1 className="display t-hero">
             <span className="line-mask">
@@ -87,8 +99,9 @@ export default function Home() {
             style={{ animationDelay: "700ms" }}
           >
             <p className="max-w-[30rem] text-[1rem] leading-snug text-paper/90 md:text-[1.0625rem]">
-              Tømrer i Bergen og omegn. Rehabilitering, tilbygg, terrasser,
-              fasader, vinduer og dører — utført med omtanke for detaljene.
+              Fra terrasse og rehabilitering til tilbygg, fasader, vinduer og
+              dører. Vi hjelper deg å finne gode løsninger for huset ditt – og
+              utfører arbeidet med fagkunnskap og omtanke for detaljene.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link href="/prisestimat" className="btn btn-light">
@@ -127,12 +140,11 @@ export default function Home() {
         <div className="grid md:grid-cols-12">
           <Reveal className="md:col-span-9 md:col-start-4">
             <p className="t-statement">
-              Vi er spesielt opptatt av detaljene som ikke alltid er synlige
-              når prosjektet er ferdig — oppbygging, lufting, tetting,
-              materialvalg og gode overganger.{" "}
+              Et byggeprosjekt handler om mer enn det ferdige resultatet. Du
+              skal også forstå hva som blir gjort, hvorfor vi anbefaler
+              bestemte løsninger, og hva valgene betyr for huset ditt.{" "}
               <span className="text-muted">
-                Det er der jobben avgjøres, og det er det som gir et hus lang
-                levetid.
+                Vi tror gode resultater begynner med gode samtaler.
               </span>
             </p>
           </Reveal>
@@ -156,8 +168,9 @@ export default function Home() {
             </Reveal>
             <Reveal delay={100} className="max-w-md lg:col-span-4 lg:col-start-9">
               <p className="text-paper/80">
-                De viktigste beslutningene på et byggeprosjekt tas før
-                overflaten kommer på. Vi bruker tid der.
+                De viktigste beslutningene i et byggeprosjekt tas ofte før
+                overflatene kommer på. Det er her godt håndverk virkelig betyr
+                noe.
               </p>
             </Reveal>
           </div>
@@ -181,10 +194,13 @@ export default function Home() {
           </Reveal>
           <Reveal delay={120} className="lg:col-span-5 lg:col-start-8">
             <p className="text-[1.0625rem] leading-relaxed text-charcoal/80">
-              Beskriv arbeidet linje for linje, så gir vi deg et veiledende
-              prisestimat basert på prosjektets størrelse, valgte løsninger og
-              opplysningene du legger inn. Estimatet er ikke bindende — endelig
-              pris avtales etter befaring.
+              Legg inn det du ønsker å få gjort, så får du et veiledende
+              prisestimat basert på opplysningene dine.
+            </p>
+            <p className="mt-4 text-[1.0625rem] leading-relaxed text-charcoal/80">
+              Det gir deg et utgangspunkt før vi snakker sammen. Estimatet er
+              ikke bindende, og endelig pris fastsettes i et skriftlig tilbud
+              etter nærmere vurdering eller befaring.
             </p>
             <Link href="/prisestimat" className="btn btn-dark mt-8">
               Beregn pris
@@ -200,16 +216,29 @@ export default function Home() {
         <div className="mx-auto max-w-[var(--page-max)] px-6 pb-20 pt-4 md:px-10 md:pb-28 md:pt-8">
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-8">
             <Reveal className="lg:col-span-5">
-              <h2 className="display t-section max-w-[16ch]">Håndverket bak Tømrer Kawiche.</h2>
+              <h2 className="display t-section max-w-[16ch]">Tømreren bak navnet.</h2>
             </Reveal>
             <div className="grid gap-12 sm:grid-cols-2 sm:gap-8 lg:col-span-6 lg:col-start-7">
               <Reveal delay={80}>
                 <p>
-                  Tømrer Kawiche er bygget rundt nøye utførelse, praktiske
-                  løsninger og arbeid som er ment å vare. Bak firmaet står
-                  Gabriel Kawiche — som tar oppdrag der han kan følge jobben
-                  hele veien, fra første befaring til siste kontroll.
+                  Bak Tømrer Kawiche står Gabriel Kawiche, faglært tømrer med
+                  base på Myking i Alver.
                 </p>
+                <p className="mt-4">
+                  For Gabriel handler tømrerfaget om mer enn å bygge noe nytt.
+                  Det handler også om å forstå huset som allerede står der,
+                  velge materialer som passer, og gjøre arbeidet på en måte han
+                  kan stå inne for.
+                </p>
+                <figure className="mt-6">
+                  <blockquote className="display text-[1.125rem] leading-snug md:text-[1.25rem]">
+                    «Jeg liker å være tett på prosjektene jeg tar på meg. Som
+                    hovedregel følger jeg arbeidet selv fra første befaring til vi
+                    er ferdige. For meg er det viktig at du vet hvem du har med å
+                    gjøre, og at vi kan snakke åpent sammen underveis.»
+                  </blockquote>
+                  <figcaption className="mt-3 text-[0.9375rem] text-muted">— Gabriel Kawiche</figcaption>
+                </figure>
                 <Link href="/om-oss" className="mt-5 inline-flex items-center gap-2 text-[0.9375rem]">
                   <span className="link-line">Om Tømrer Kawiche</span>
                   <Arrow />
@@ -217,12 +246,12 @@ export default function Home() {
               </Reveal>
               <Reveal delay={160}>
                 <p className="text-muted">
-                  Vi jobber nå med å samle og publisere ferdige prosjekter fra
-                  Bergen og omegn, og legger ut kundeomtaler etter hvert som de
-                  kommer inn. Ta gjerne kontakt for referanser i mellomtiden.
+                  Vi viser gjerne arbeid vi har utført. Se våre prosjekter, eller
+                  ta kontakt dersom du ønsker å høre mer om tidligere oppdrag og
+                  mulige referanser.
                 </p>
-                <Link href="/kontakt" className="mt-5 inline-flex items-center gap-2 text-[0.9375rem]">
-                  <span className="link-line">Be om referanser</span>
+                <Link href="/prosjekter" className="mt-5 inline-flex items-center gap-2 text-[0.9375rem]">
+                  <span className="link-line">Se våre prosjekter</span>
                   <Arrow />
                 </Link>
               </Reveal>
@@ -250,13 +279,24 @@ export default function Home() {
         <div aria-hidden className="grain absolute inset-0 -z-10" />
         <div className="mx-auto w-full max-w-[var(--page-max)] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
-            <h2 className="display t-section max-w-[16ch]">Har du et prosjekt i tankene?</h2>
+            <h2 className="display t-section max-w-[16ch]">Fortell oss hva du tenker på.</h2>
           </Reveal>
           <Reveal delay={120} className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-md text-paper/85">
-              Send en kort beskrivelse, så tar vi kontakt for befaring eller
-              tilbud.
-            </p>
+            <div className="max-w-md space-y-3 text-paper/85">
+              <p>
+                Kanskje har du tegningene klare. Kanskje har du bare en idé du
+                ønsker å undersøke.
+              </p>
+              <p>
+                Du trenger ikke ha alle svarene før du tar kontakt. Noen
+                setninger om prosjektet er nok til å starte samtalen.
+              </p>
+              <p>
+                Vi svarer normalt innen én virkedag og avtaler gjerne en
+                uforpliktende befaring. Eventuelle kostnader for befaring
+                avklares på forhånd.
+              </p>
+            </div>
             <div className="flex flex-wrap gap-3">
               <Link href="/kontakt?type=tilbud" className="btn btn-light">
                 Start forespørsel

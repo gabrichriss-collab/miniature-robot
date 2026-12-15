@@ -114,11 +114,11 @@ export default function ServicesCarousel() {
     <section aria-labelledby="tjenester-tittel" className="bg-paper py-24 md:py-36">
       <div className="mx-auto max-w-[var(--page-max)] px-6 text-center md:px-10">
         <h2 id="tjenester-tittel" className="display t-xl mx-auto max-w-[16ch]">
-          Håndverk for hvert hjem.
+          Små jobber og store prosjekter.
         </h2>
         <p className="mx-auto mt-5 max-w-[26rem] text-[1.0625rem] leading-relaxed text-muted md:mt-6">
-          Fra små forbedringer til større byggeprosjekter. Vi skaper løsninger
-          som varer.
+          Fra en ny trapp på terrassen til et større tilbygg. Vi hjelper deg
+          med tømrerarbeid i Bergen, Nordhordland og omegn.
         </p>
       </div>
 
