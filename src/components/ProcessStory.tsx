@@ -29,11 +29,11 @@ const STAGES = [
   { t: "Vi overleverer.", b: "Vi gjennomgår resultatet og avslutter med avtalt dokumentasjon." }
 ];
 
-function Heading({ size = "t-xl" }: { size?: string }) {
+function Heading() {
   return (
     <>
       <p className="text-[0.9375rem] text-muted">Slik jobber vi</p>
-      <h2 className={`display ${size} mt-4 max-w-[12ch] md:mt-6`}>
+      <h2 className="display t-section mt-3 max-w-[14ch] md:mt-4">
         Fra idé til ferdig resultat.
       </h2>
     </>
@@ -74,16 +74,16 @@ export default function ProcessStory() {
   return (
     <section aria-label="Slik jobber vi" data-js={js ? "on" : "off"} className="story bg-paper">
       {/* Enkel versjon: uten JavaScript og ved redusert bevegelse. */}
-      <div className="story-static mx-auto max-w-[var(--page-max)] px-6 py-24 md:px-10 md:py-36">
+      <div className="story-static mx-auto max-w-[var(--page-max)] px-6 py-20 md:px-10 md:py-28">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <Heading />
           </div>
-          <ol className="grid gap-12 lg:col-span-6 lg:col-start-7">
+          <ol className="grid gap-10 lg:col-span-6 lg:col-start-7">
             {STAGES.map((s) => (
               <li key={s.t}>
-                <h3 className="display t-lg">{s.t}</h3>
-                <p className="mt-3 max-w-[30rem] text-[1.125rem] leading-relaxed text-charcoal/80">{s.b}</p>
+                <h3 className="display text-[1.75rem] leading-tight md:text-[2.25rem]">{s.t}</h3>
+                <p className="mt-2 max-w-[30rem] text-[1.0625rem] leading-relaxed text-charcoal/80">{s.b}</p>
               </li>
             ))}
           </ol>
@@ -94,9 +94,9 @@ export default function ProcessStory() {
           (mobil) av en skjermhoeyde med rulling. */}
       <div ref={scrollRef} className="story-scroll">
         <div className="story-sticky">
-          <div className="mx-auto grid h-full w-full max-w-[var(--page-max)] grid-rows-[auto_1fr] gap-10 px-6 pb-28 pt-24 md:px-10 lg:grid-cols-12 lg:grid-rows-1 lg:items-center lg:gap-8 lg:pb-0 lg:pt-20">
+          <div className="mx-auto grid h-full w-full max-w-[var(--page-max)] content-center gap-10 px-6 pb-20 pt-20 md:px-10 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-0 lg:pt-20">
             <div className="lg:col-span-5">
-              <Heading size="t-lg" />
+              <Heading />
             </div>
             <ol className="grid items-center lg:col-span-6 lg:col-start-7">
               {STAGES.map((s, i) => (
@@ -104,8 +104,8 @@ export default function ProcessStory() {
                   key={s.t}
                   className={`story-stage ${i === active ? "is-active" : i < active ? "is-before" : ""}`}
                 >
-                  <h3 className="display text-[clamp(3rem,1.6rem+5.6vw,7rem)] leading-[0.98]">{s.t}</h3>
-                  <p className="mt-5 max-w-[30rem] text-[1.125rem] leading-relaxed text-charcoal/80 md:mt-8 md:text-[1.375rem]">
+                  <h3 className="display text-[clamp(2.25rem,1.5rem+2.8vw,4.25rem)] leading-[1.02]">{s.t}</h3>
+                  <p className="mt-4 max-w-[28rem] text-[1.0625rem] leading-relaxed text-charcoal/80 md:mt-5 md:text-[1.25rem]">
                     {s.b}
                   </p>
                 </li>

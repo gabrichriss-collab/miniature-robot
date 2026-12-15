@@ -107,7 +107,7 @@ export default function Home() {
       <UnderConstructionBanner />
 
       {/* 2. TJENESTER I ÉN LINJE — besoekende ser med en gang hva vi gjoer. */}
-      <nav aria-label="Tjenester" className="border-b border-line">
+      <nav aria-label="Tjenester">
         <div className="mx-auto flex max-w-[var(--page-max)] flex-col gap-3 px-6 py-6 md:flex-row md:items-center md:gap-10 md:px-10">
           <span className="label shrink-0 text-muted">Tjenester</span>
           <ul className="flex flex-wrap gap-x-6 gap-y-1 md:gap-x-8">
@@ -123,12 +123,9 @@ export default function Home() {
       </nav>
 
       {/* 3. HOLDNING — én stor setning, slik firmaet faktisk jobber. */}
-      <section className="mx-auto max-w-[var(--page-max)] px-6 py-24 md:px-10 md:py-40">
-        <div className="grid gap-8 md:grid-cols-12">
-          <Reveal className="md:col-span-3">
-            <p className="label text-muted">Vår tilnærming</p>
-          </Reveal>
-          <Reveal delay={100} className="md:col-span-9">
+      <section className="mx-auto max-w-[var(--page-max)] px-6 py-16 md:px-10 md:py-28">
+        <div className="grid md:grid-cols-12">
+          <Reveal className="md:col-span-9 md:col-start-4">
             <p className="t-statement">
               Vi er spesielt opptatt av detaljene som ikke alltid er synlige
               når prosjektet er ferdig — oppbygging, lufting, tetting,
@@ -150,10 +147,10 @@ export default function Home() {
 
       {/* 6. DET SOM IKKE VISES — den ene moerke seksjonen. */}
       <section className="bg-night text-paper">
-        <div className="mx-auto max-w-[var(--page-max)] px-6 py-24 md:px-10 md:py-36">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="mx-auto max-w-[var(--page-max)] px-6 py-20 md:px-10 md:py-28">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7">
-              <h2 className="display t-xl">
+              <h2 className="display t-section">
                 Det som <span className="serif-accent">ikke</span> vises.
               </h2>
             </Reveal>
@@ -164,19 +161,12 @@ export default function Home() {
               </p>
             </Reveal>
           </div>
-          <ul className="mt-16 grid border-l border-t border-paper/15 sm:grid-cols-2 md:mt-24 lg:grid-cols-4">
+          {/* Fire detaljer i luft, uten rammer, tall eller linjer. */}
+          <ul className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
             {craftDetails.map((d, i) => (
-              <Reveal
-                as="li"
-                key={d.k}
-                delay={i * 90}
-                className="flex min-h-[15rem] flex-col border-b border-r border-paper/15 p-6 md:p-8"
-              >
-                <span aria-hidden className="label text-paper/60">{String(i + 1).padStart(2, "0")}</span>
-                <div className="mt-12 md:mt-16">
-                  <h3 className="display text-[1.75rem] leading-tight">{d.k}</h3>
-                  <p className="mt-3 text-paper/80">{d.b}</p>
-                </div>
+              <Reveal as="li" key={d.k} delay={i * 90}>
+                <h3 className="display text-[1.375rem] leading-tight">{d.k}</h3>
+                <p className="mt-3 text-paper/80">{d.b}</p>
               </Reveal>
             ))}
           </ul>
@@ -184,41 +174,33 @@ export default function Home() {
       </section>
 
       {/* 7. PRISESTIMAT */}
-      <section className="mx-auto max-w-[var(--page-max)] px-6 py-24 md:px-10 md:py-40">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+      <section className="mx-auto max-w-[var(--page-max)] px-6 py-20 md:px-10 md:py-28">
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-6">
-            <h2 className="display t-xl max-w-[14ch]">Lurer du på hva prosjektet kan koste?</h2>
+            <h2 className="display t-section max-w-[16ch]">Lurer du på hva prosjektet kan koste?</h2>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-5 lg:col-start-8">
-            <div className="bg-surface p-6 md:p-10">
-              <ol className="divide-y divide-line">
-                {[
-                  "Beskriv arbeidet linje for linje.",
-                  "Få et veiledende prisestimat basert på størrelse, løsninger og opplysningene du legger inn.",
-                  "Endelig pris avtales etter befaring. Estimatet er ikke bindende."
-                ].map((t, i) => (
-                  <li key={t} className="grid grid-cols-[2.25rem_1fr] py-4 first:pt-0">
-                    <span className="label pt-1 text-muted">{String(i + 1).padStart(2, "0")}</span>
-                    <span>{t}</span>
-                  </li>
-                ))}
-              </ol>
-              <Link href="/prisestimat" className="btn btn-dark mt-8">
-                Beregn pris
-                <span className="btn-arrow"><Arrow /></span>
-              </Link>
-            </div>
+            <p className="text-[1.0625rem] leading-relaxed text-charcoal/80">
+              Beskriv arbeidet linje for linje, så gir vi deg et veiledende
+              prisestimat basert på prosjektets størrelse, valgte løsninger og
+              opplysningene du legger inn. Estimatet er ikke bindende — endelig
+              pris avtales etter befaring.
+            </p>
+            <Link href="/prisestimat" className="btn btn-dark mt-8">
+              Beregn pris
+              <span className="btn-arrow"><Arrow /></span>
+            </Link>
           </Reveal>
         </div>
       </section>
 
       {/* 8. HAANDVERKET BAK — om firmaet, prosjekter og omtaler. Ingen
           oppdiktede prosjekter eller omtaler: tomme tilstander er aerlige. */}
-      <section className="border-t border-line">
-        <div className="mx-auto max-w-[var(--page-max)] px-6 py-24 md:px-10 md:py-36">
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+      <section>
+        <div className="mx-auto max-w-[var(--page-max)] px-6 pb-20 pt-4 md:px-10 md:pb-28 md:pt-8">
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-8">
             <Reveal className="lg:col-span-5">
-              <h2 className="display t-lg max-w-[16ch]">Håndverket bak Tømrer Kawiche.</h2>
+              <h2 className="display t-section max-w-[16ch]">Håndverket bak Tømrer Kawiche.</h2>
             </Reveal>
             <div className="grid gap-12 sm:grid-cols-2 sm:gap-8 lg:col-span-6 lg:col-start-7">
               <Reveal delay={80}>
@@ -234,8 +216,7 @@ export default function Home() {
                 </Link>
               </Reveal>
               <Reveal delay={160}>
-                <p className="label text-muted">Prosjekter og omtaler</p>
-                <p className="mt-3 text-muted">
+                <p className="text-muted">
                   Vi jobber nå med å samle og publisere ferdige prosjekter fra
                   Bergen og omegn, og legger ut kundeomtaler etter hvert som de
                   kommer inn. Ta gjerne kontakt for referanser i mellomtiden.
@@ -256,7 +237,7 @@ export default function Home() {
       </section>
 
       {/* 9. AVSLUTNING — fotografi over hele bredden. */}
-      <section className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-night text-paper">
+      <section className="relative isolate flex min-h-[60svh] items-end overflow-hidden bg-night text-paper">
         <Image
           src="/videos/hero-poster.jpg"
           alt=""
@@ -269,7 +250,7 @@ export default function Home() {
         <div aria-hidden className="grain absolute inset-0 -z-10" />
         <div className="mx-auto w-full max-w-[var(--page-max)] px-6 py-16 md:px-10 md:py-24">
           <Reveal>
-            <h2 className="display t-xl max-w-[14ch]">Har du et prosjekt i tankene?</h2>
+            <h2 className="display t-section max-w-[16ch]">Har du et prosjekt i tankene?</h2>
           </Reveal>
           <Reveal delay={120} className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <p className="max-w-md text-paper/85">
