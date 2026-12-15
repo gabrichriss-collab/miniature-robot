@@ -34,7 +34,7 @@ export default function HamburgerOverlay({
       ref={rootRef}
       id="hovedmeny"
       aria-hidden={!open}
-      className={`fixed inset-0 z-30 bg-night text-paper transition-[clip-path] duration-[800ms] ease-menu motion-reduce:duration-0 ${
+      className={`fixed inset-0 z-[35] bg-night text-paper transition-[clip-path] duration-[800ms] ease-menu motion-reduce:duration-0 ${
         open ? "pointer-events-auto" : "pointer-events-none"
       }`}
       style={{
@@ -54,6 +54,9 @@ export default function HamburgerOverlay({
           : "circle(0% at calc(100% - 2.875rem) 1.75rem)"
       }}
     >
+      {/* z-[35]: over handlingsmenyen nederst (z-30), under headeren
+          (z-40) slik at plusset/krysset fortsatt kan trykkes. Foer laa
+          begge paa z-30, og handlingsmenyen dekket bunnen av menyen. */}
       <div className="noise relative mx-auto flex h-full max-w-[var(--page-max)] flex-col justify-between px-6 pb-10 pt-20 md:px-10">
         <nav className="grid gap-1">
           {items.map((it, i) => (
@@ -72,7 +75,7 @@ export default function HamburgerOverlay({
                   "opacity 700ms cubic-bezier(0.65,0,0.35,1), transform 800ms cubic-bezier(0.65,0,0.35,1)"
               }}
             >
-              <span className="headline text-[clamp(1.75rem,5vw,3.25rem)]">
+              <span className="display text-[clamp(2rem,7vw,3.5rem)] leading-[1.05]">
                 {it.label}
               </span>
             </Link>

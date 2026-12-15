@@ -165,7 +165,7 @@ export default function Nav() {
           </button>
 
           {/* Desktop inline nav (lg and up) */}
-          <nav className="hidden items-center gap-10 lg:flex">
+          <nav className="hidden items-center gap-8 lg:flex xl:gap-10">
             {[
               ["Tjenester", "/tjenester"],
               ["Prosjekter", "/prosjekter"],
@@ -176,7 +176,7 @@ export default function Nav() {
               <Link
                 key={href}
                 href={href}
-                className={`eyebrow uline transition-colors duration-500 ease-swoop ${linkColor}`}
+                className={`link-line text-[0.9375rem] transition-colors duration-500 ease-swoop ${linkColor}`}
               >
                 {label}
               </Link>
@@ -189,23 +189,16 @@ export default function Nav() {
                 flate; den er den viktigste handlingen og skal ikke tones ned. */}
             <Link
               href="/kontakt?type=tilbud"
-              className={`group inline-flex items-center gap-3 border px-5 py-3 eyebrow press transition-colors duration-500 ease-swoop ${
-                atHeroTop
-                  ? "border-paper/70 text-paper hover:bg-paper hover:text-charcoal"
+              className={`btn group !min-h-[40px] !py-0 !pr-4 !text-[0.875rem] ${
+                atHeroTop || overDark
+                  ? "btn-outline-light"
                   : overHero
-                  ? "glass border-paper/70 text-paper hover:bg-paper hover:text-charcoal"
-                  : overDark
-                    ? "border-paper text-paper hover:bg-paper hover:text-charcoal"
-                    : "border-charcoal text-charcoal hover:bg-charcoal hover:text-paper"
+                    ? "btn-outline-light glass"
+                    : "btn-dark"
               }`}
             >
               Be om tilbud
-              <span
-                aria-hidden
-                className="transition-transform duration-500 ease-swoop group-hover:translate-x-0.5"
-              >
-                →
-              </span>
+              <span aria-hidden className="transition-transform duration-500 group-hover:translate-x-0.5">→</span>
             </Link>
           </nav>
         </div>

@@ -25,7 +25,7 @@ export default function MobileActionBar() {
       <div className="mx-auto grid max-w-[var(--page-max)] grid-cols-2">
         <Link
           href="/kontakt"
-          className="group flex items-center justify-center gap-3 border-r border-line py-4 eyebrow press text-charcoal"
+          className="group flex items-center justify-center gap-3 border-r border-line py-4 text-[0.9375rem] press text-charcoal"
         >
           Ta kontakt
           <span
@@ -37,7 +37,7 @@ export default function MobileActionBar() {
         </Link>
         <Link
           href="/kontakt?type=tilbud"
-          className="group flex items-center justify-center gap-3 bg-charcoal py-4 eyebrow press text-paper"
+          className="group flex items-center justify-center gap-3 bg-charcoal py-4 text-[0.9375rem] press text-paper"
         >
           Be om tilbud
           <span
