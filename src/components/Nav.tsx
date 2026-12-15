@@ -8,8 +8,8 @@ import MenuMark from "./MenuMark";
 
 /**
  * Pages whose top section is a dark hero. On these, the nav starts with
- * light (bone) contents over the hero and flips to dark (ink) once the
- * user scrolls onto the cream page body. Everywhere else, the nav is
+ * light (paper) contents over the hero and flips to dark (charcoal) once
+ * the user scrolls onto the white page body. Everywhere else, the nav is
  * always dark since the page background is bone from the top.
  */
 const DARK_HERO_ROUTES = new Set<string>(["/"]);
@@ -28,8 +28,8 @@ export default function Nav() {
           og lenker rett på filmen. Hero-en får hele skjermen.
        2. Scrollet, men fortsatt over hero-en: den kjente røykglass-
           headeren kommer inn.
-       3. Forbi hero-en: lys flate med mørk tekst, som før, slik at den
-          er lesbar over de kremfargede seksjonene.
+       3. Forbi hero-en: hvit flate med mørk tekst og en tynn linje
+          under (hvitt designsystem, des. 2026).
      Alle andre sider beholder oppførselen de hadde. */
   const atHeroTop = hasDarkHero && !scrolled && !open;
   const overHero = hasDarkHero && scrolled && !pastHero && !open;
@@ -66,17 +66,17 @@ export default function Nav() {
     };
   }, [open]);
 
-  const textColor = overDark ? "text-bone" : "text-ink";
+  const textColor = overDark ? "text-paper" : "text-charcoal";
   /* Over hero-en loeftes lenkene fra 80 % til 90 % bone. Maalt kontrast mot
      glassflaten paa det lyseste punktet i gradienten var 4,40:1 ved 80 %,
      saa vidt under WCAG AA (4,5:1) for smaa versaler; 90 % gir 5,1:1.
      Aa gjoere glasset moerkere i stedet ville gjort det til en moerk bjelke
      fremfor en gjennomskinnelig flate. */
   const linkColor = overHero || atHeroTop
-    ? "text-bone/90 hover:text-bone"
+    ? "text-paper/90 hover:text-paper"
     : overDark
-      ? "text-bone/80 hover:text-bone"
-      : "text-ink/80 hover:text-ink";
+      ? "text-paper/80 hover:text-paper"
+      : "text-charcoal/80 hover:text-charcoal";
 
   return (
     <>
@@ -87,8 +87,8 @@ export default function Nav() {
             : overHero
               ? "glass glass-edge"
               : scrolled
-                ? "border-ink/15 bg-bone/85 backdrop-blur-md"
-                : "border-ink/15 bg-transparent"
+                ? "border-line bg-paper/95 backdrop-blur-md"
+                : "border-line bg-transparent"
         }`}
       >
         {/*
@@ -119,7 +119,7 @@ export default function Nav() {
           <Link
             href="/prisestimat"
             className={`shrink-0 whitespace-nowrap px-4 py-3 text-[0.6rem] uppercase tracking-[0.14em] press transition-colors duration-500 ease-swoop lg:hidden ${
-              overDark ? "bg-bone text-ink" : "bg-ink text-bone"
+              overDark ? "bg-paper text-charcoal" : "bg-charcoal text-paper"
             }`}
             style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace" }}
           >
@@ -184,19 +184,19 @@ export default function Nav() {
             {/* Den ENE knappen som tar i bruk glasspraaket. Oppaa hero-en
                 faar den en roeykfarget fyll i stedet for gjennomsiktig, slik
                 at den loefter seg fra fotografiet. Kanten og teksten forblir
-                solid bone — knappen skal bli lettere aa se, ikke svakere.
+                solid hvit — knappen skal bli lettere aa se, ikke svakere.
                 "Faa prisestimat" i mobilheaderen beholder sin heldekkende
                 flate; den er den viktigste handlingen og skal ikke tones ned. */}
             <Link
               href="/kontakt?type=tilbud"
               className={`group inline-flex items-center gap-3 border px-5 py-3 eyebrow press transition-colors duration-500 ease-swoop ${
                 atHeroTop
-                  ? "border-bone/70 text-bone hover:bg-bone hover:text-ink"
+                  ? "border-paper/70 text-paper hover:bg-paper hover:text-charcoal"
                   : overHero
-                  ? "glass border-bone/70 text-bone hover:bg-bone hover:text-ink"
+                  ? "glass border-paper/70 text-paper hover:bg-paper hover:text-charcoal"
                   : overDark
-                    ? "border-bone text-bone hover:bg-bone hover:text-ink"
-                    : "border-ink text-ink hover:bg-ink hover:text-bone"
+                    ? "border-paper text-paper hover:bg-paper hover:text-charcoal"
+                    : "border-charcoal text-charcoal hover:bg-charcoal hover:text-paper"
               }`}
             >
               Be om tilbud

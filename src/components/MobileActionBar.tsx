@@ -19,13 +19,13 @@ export default function MobileActionBar() {
     <div
       role="navigation"
       aria-label="Handlingsmeny"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/15 bg-bone/95 backdrop-blur-md lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 backdrop-blur-md lg:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <div className="mx-auto grid max-w-[var(--page-max)] grid-cols-2">
         <Link
           href="/kontakt"
-          className="group flex items-center justify-center gap-3 border-r border-ink/15 py-4 eyebrow press text-ink"
+          className="group flex items-center justify-center gap-3 border-r border-line py-4 eyebrow press text-charcoal"
         >
           Ta kontakt
           <span
@@ -37,7 +37,7 @@ export default function MobileActionBar() {
         </Link>
         <Link
           href="/kontakt?type=tilbud"
-          className="group flex items-center justify-center gap-3 bg-ink py-4 eyebrow press text-bone"
+          className="group flex items-center justify-center gap-3 bg-charcoal py-4 eyebrow press text-paper"
         >
           Be om tilbud
           <span

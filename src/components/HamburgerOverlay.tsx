@@ -34,7 +34,7 @@ export default function HamburgerOverlay({
       ref={rootRef}
       id="hovedmeny"
       aria-hidden={!open}
-      className={`fixed inset-0 z-30 bg-ink text-bone transition-[clip-path] duration-[800ms] ease-menu motion-reduce:duration-0 ${
+      className={`fixed inset-0 z-30 bg-night text-paper transition-[clip-path] duration-[800ms] ease-menu motion-reduce:duration-0 ${
         open ? "pointer-events-auto" : "pointer-events-none"
       }`}
       style={{
@@ -81,16 +81,16 @@ export default function HamburgerOverlay({
 
         <div className="flex flex-col justify-between gap-8 pt-10 md:flex-row md:items-end">
           <div className="max-w-md">
-            <p className="eyebrow mb-3 text-bone/50">Kontakt</p>
-            <p className="text-lg text-bone/90">
+            <p className="eyebrow mb-3 text-paper/60">Kontakt</p>
+            <p className="text-lg text-paper/90">
               kontakt@tomrerkawiche.no
               <br />
               +47 92 12 82 53
             </p>
           </div>
           <div className="max-w-sm text-right">
-            <p className="eyebrow mb-3 text-bone/50">Verksted</p>
-            <p className="text-lg text-bone/90">
+            <p className="eyebrow mb-3 text-paper/60">Verksted</p>
+            <p className="text-lg text-paper/90">
               Uglåsvegen 26
               <br />
               5957 Myking, Norge

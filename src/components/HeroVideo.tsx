@@ -122,7 +122,7 @@ export default function HeroVideo() {
               type="button"
               onClick={() => setUserPaused((p) => !p)}
               aria-pressed={userPaused}
-              className="sr-only pointer-events-auto font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone focus-visible:not-sr-only focus-visible:min-h-[44px] focus-visible:bg-ink/60 focus-visible:px-4 focus-visible:py-3 focus-visible:outline focus-visible:outline-1 focus-visible:outline-bone/60"
+              className="sr-only pointer-events-auto font-mono text-[0.6rem] uppercase tracking-[0.14em] text-paper focus-visible:not-sr-only focus-visible:min-h-[44px] focus-visible:bg-night/60 focus-visible:px-4 focus-visible:py-3 focus-visible:outline focus-visible:outline-1 focus-visible:outline-paper/60"
             >
               {userPaused ? "Spill av film" : "Pause film"}
             </button>
