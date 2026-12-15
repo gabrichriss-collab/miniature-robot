@@ -5,6 +5,30 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        /* --- Hvitt designsystem (des. 2026) -------------------------
+           Fargene ligger som CSS-variabler i globals.css (:root), og
+           Tailwind leser dem herfra. Da finnes hver farge bare ett sted,
+           og opasitet virker som vanlig (f.eks. text-charcoal/80).
+
+           paper    – hovedbakgrunn, hvit. 80–90 % av innholdsflatene.
+           charcoal – hovedtekst og hovedknapper.
+           surface  – lys graa flate. Sparsomt: skille seksjoner, kort,
+                      skjemaomraader.
+           line     – hairlines, skillelinjer, rammer.
+           muted    – sekundaertekst. 5,8:1 mot hvitt (WCAG AA).
+           forest   – dyp groenn aksent. Svaert sparsomt.
+           night    – moerke, atmosfaeriske seksjoner. */
+        paper: "rgb(var(--c-paper) / <alpha-value>)",
+        charcoal: "rgb(var(--c-charcoal) / <alpha-value>)",
+        surface: "rgb(var(--c-surface) / <alpha-value>)",
+        line: "rgb(var(--c-line) / <alpha-value>)",
+        muted: "rgb(var(--c-muted) / <alpha-value>)",
+        forest: "rgb(var(--c-forest) / <alpha-value>)",
+        night: "rgb(var(--c-night) / <alpha-value>)",
+
+        /* --- Gamle, varme farger ---------------------------------
+           Brukes fortsatt av undersidene til fase 2 er godkjent.
+           Ikke bruk dem i nye komponenter. */
         ink: "#0a0a0a",
         bone: "#e7e5df",
         stone: "#c9c4bc",

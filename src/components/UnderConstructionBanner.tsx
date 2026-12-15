@@ -7,7 +7,7 @@
  *
  * Flat og grafisk med vilje: hero-en har glass og korn, stripen har
  * ingen av delene. Den er skillet mellom det atmosfaeriske fotoet og det
- * rolige, kremfargede innholdet under.
+ * rolige, hvite innholdet under.
  *
  * SOEMLOES LOEKKE
  * Sporet inneholder 2 x REPEAT like enheter paa rad. Animasjonen flytter
@@ -71,7 +71,7 @@ function Unit() {
 export default function UnderConstructionBanner() {
   return (
     <div
-      className="group relative flex h-12 items-center overflow-hidden bg-moss font-mono uppercase tracking-[0.2em] text-bone md:h-14"
+      className="group relative flex h-12 items-center overflow-hidden bg-forest font-mono uppercase tracking-[0.2em] text-paper md:h-14"
       style={{ fontSize: "clamp(0.78rem, 0.7rem + 0.35vw, 1rem)" }}
     >
       {/* Meldingen én gang for skjermlesere. Ved redusert bevegelse blir
@@ -96,7 +96,7 @@ export default function UnderConstructionBanner() {
       {/* Fokusmarkering for tastatur, vises kun ved :focus-visible. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-20 hidden ring-1 ring-inset ring-bone/60 peer-focus-visible:block"
+        className="pointer-events-none absolute inset-0 z-20 hidden ring-1 ring-inset ring-paper/60 peer-focus-visible:block"
       />
 
       <div

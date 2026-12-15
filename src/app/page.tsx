@@ -1,52 +1,58 @@
+import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/data/projects";
+import { services } from "@/data/services";
+import ServicesCarousel from "@/components/ServicesCarousel";
+import ProcessStory from "@/components/ProcessStory";
 import FeaturedProjectsMosaic from "@/components/FeaturedProjectsMosaic";
-import ServicesSlider from "@/components/ServicesSlider";
 import UnderConstructionBanner from "@/components/UnderConstructionBanner";
 import HeroVideo from "@/components/HeroVideo";
+import Reveal from "@/components/Reveal";
 
-const processSteps = [
+/* FORSIDE-PROTOTYPE (des. 2026)
+   Redaksjonell, hvit forside der fotografiet og typografien baerer
+   uttrykket. Alt innhold er det samme som foer — ingen nye prosjekter,
+   omtaler eller sertifiseringer. Se globals.css for typografi (.display,
+   .serif-accent, .t-*) og bevegelse (.line-mask, .rv). */
+
+const craftDetails = [
   {
-    t: "Forespørsel",
-    b: "Du beskriver prosjektet — via kontaktskjema, telefon eller prisestimat-verktøyet."
+    k: "Skjøter",
+    b: "Gode tilpasninger, gjennomtenkte innfestinger og pene avslutninger. Små detaljer som påvirker både uttrykket og resultatet."
   },
   {
-    t: "Befaring",
-    b: "Vi kommer på befaring, ser på eksisterende forhold og går gjennom praktiske løsninger og materialer."
+    k: "Lufting",
+    b: "Bak kledningen må fukt kunne tørke ut. Riktig lufting og oppbygging bidrar til å beskytte konstruksjonen gjennom skiftende vær og årstider."
   },
   {
-    t: "Tilbud",
-    b: "Du får et skriftlig tilbud med tydelig omfang, timepris og materialkostnader."
+    k: "Tetting",
+    b: "Vindsperrer, beslag og overganger må utføres riktig. Vann skal ledes bort, og konstruksjonen skal beskyttes mot fukt og trekk."
   },
   {
-    t: "Utførelse",
-    b: "Arbeidet utføres etter avtalt løsning og fremdrift. Du får jevnlige oppdateringer underveis."
-  },
-  {
-    t: "Ferdigstillelse",
-    b: "Vi går gjennom prosjektet sammen før overlevering og retter opp eventuelle merknader."
+    k: "Overganger",
+    b: "Når nytt møter gammelt, krever det ekstra omtanke. Materialer, nivåer og detaljer må tilpasses slik at helheten fungerer – både teknisk og visuelt."
   }
 ];
 
-const craftDetails = [
-  { k: "Skjøter", b: "Presise treskjøter der de vises, skjulte innfestinger der de ikke skal vises." },
-  { k: "Lufting", b: "Riktig luftespalte bak kledning og over isolasjon — huset må puste." },
-  { k: "Tetting", b: "Vindsperre og dampsperre uten hull. Vannbrett som leder vann bort fra konstruksjon." },
-  { k: "Overganger", b: "Der gammelt møter nytt — foringer, gerikter og beslag som holder over tid." }
-];
+function Arrow() {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.4}>
+      <path d="M2 8h11.5M9 3.5 13.5 8 9 12.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export default function Home() {
   const featured = projects.slice(0, 4);
   const hasRealProjects = projects.length > 0;
 
   return (
-    <>
-      {/* 1. HERO */}
-      <section data-hero className="relative -mt-24 flex h-[calc(100svh+3rem)] w-full items-end overflow-hidden bg-ink text-bone lg:h-[calc(100svh+6rem)]">
-        {/* Grunnlag: tre-gradienten. Synes bare et kort oeyeblikk mens
-            stillbildet laster, og er reserve hvis bildet ikke kommer.
-            Lyskilden er forankret i PROSENT (78%/22%), ikke som en vinkel,
-            slik at den varme enden holder seg paa plass i alle formater. */}
+    <div data-theme="white" className="bg-paper text-charcoal">
+      {/* 1. HERO — fullskjerms film, stor overskrift nede til venstre. */}
+      <section
+        data-hero
+        className="relative flex h-[100svh] min-h-[620px] w-full items-end overflow-hidden bg-night text-paper"
+      >
         <div
           aria-hidden
           className="absolute inset-0"
@@ -55,322 +61,250 @@ export default function Home() {
               "radial-gradient(125% 95% at 78% 20%, #8a7357 0%, #6a5741 22%, #453a2b 46%, #262219 72%, #15160f 100%)"
           }}
         />
-
-        {/* Bakgrunnsfilm (skog ovenfra) med stillbilde foran.
-            Se HeroVideo.tsx for redusert bevegelse, treg mobil og pause. */}
-        <HeroVideo />
-
-        {/* Skyggelag. Retningsbestemt: tyngst nede der overskriften staar,
-            lett oppe slik at hero-en ikke blir unoedig moerk. Vignetten
-            legger til den lille optiske fallen mot hjoernene som skiller et
-            fotografert motiv fra en flat CSS-gradient. */}
+        {/* Filmen roer seg sakte fra 106 % til 100 % ved lasting. */}
+        <div className="hero-media absolute inset-0">
+          <HeroVideo />
+        </div>
+        {/* Skygge: tyngst nederst der teksten staar. */}
         <div
           aria-hidden
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "linear-gradient(to top, rgba(10,10,10,0.78) 0%, rgba(10,10,10,0.34) 34%, rgba(10,10,10,0.12) 62%, rgba(10,10,10,0.3) 100%), radial-gradient(118% 88% at 50% 38%, transparent 42%, rgba(10,10,10,0.42) 100%)"
+              "linear-gradient(to top, rgba(12,13,12,0.82) 0%, rgba(12,13,12,0.45) 32%, rgba(12,13,12,0.08) 60%, rgba(12,13,12,0.35) 100%)"
           }}
         />
-
-        {/* Kornlag — ligger over baade bilde og skygge slik at de to
-            smelter sammen til én flate i stedet for to. */}
         <div aria-hidden className="grain absolute inset-0" />
-        {/* Innhold. Tre soner, som i referansen:
-            1. Midt: kort intro til høyre, stående på en tynn linje som går
-               over hele bredden. Linja deler bildet i to og gir hero-en et
-               rolig, redaksjonelt rammeverk.
-            2. Nede til venstre: overskriften.
-            3. Nede til høyre: én lys knapp med pil.
-            På mobil stables det: intro over linja, overskrift, så knapp. */}
-        <div className="relative z-10 mx-auto flex h-full w-full max-w-[var(--page-max)] flex-col px-6 pb-12 pt-28 md:px-10 md:pb-16 lg:pt-36">
-          <div className="flex flex-1 flex-col justify-center">
-            <p className="rise rise-1 max-w-[24rem] text-[0.9375rem] leading-snug text-bone/85 md:ml-auto md:text-base">
-              <span className="font-semibold text-bone">
-                Vi er spesielt opptatt av detaljene som ikke alltid er synlige
-                når prosjektet er ferdig — oppbygging, lufting, tetting,
-                materialvalg og gode overganger.
-              </span>{" "}
-              Det er der jobben avgjøres, og det er det som gir et hus lang
-              levetid.
-            </p>
-            <div aria-hidden className="rise rise-2 mt-6 h-px w-full bg-bone/30 md:mt-8" />
-          </div>
 
-          <div className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
-            <h1 className="headline rise rise-2 text-[clamp(2.5rem,5.8vw,5.25rem)] leading-[0.95]">
-              Vi bygger i tre.
-            </h1>
-            <Link
-              href="/prisestimat"
-              className="group rise rise-3 inline-flex shrink-0 items-center gap-4 bg-bone px-5 py-3 text-[0.875rem] text-ink press hover:bg-bone/85 md:mb-2"
-            >
-              Få prisestimat
-              <span aria-hidden className="transition-transform duration-500 ease-swoop group-hover:translate-x-1">
-                →
+        {/* pb-24 under lg: handlingsmenyen nederst paa mobil/nettbrett
+            (ca. 53 px) skal ikke dekke knappene. */}
+        <div className="relative z-10 mx-auto w-full max-w-[var(--page-max)] px-6 pb-24 md:px-10 lg:pb-14">
+          <h1 className="display t-hero">
+            <span className="line-mask">
+              <span style={{ animationDelay: "250ms" }}>Vi bygger i tre.</span>
+            </span>
+            <span className="line-mask">
+              <span className="serif-accent" style={{ animationDelay: "420ms" }}>
+                For kommende generasjoner.
               </span>
-            </Link>
+            </span>
+          </h1>
+
+          <div
+            className="fade-in mt-8 flex flex-col gap-6 border-t border-paper/25 pt-6 md:mt-12 md:flex-row md:items-end md:justify-between md:pt-8"
+            style={{ animationDelay: "700ms" }}
+          >
+            <p className="max-w-[30rem] text-[1rem] leading-snug text-paper/90 md:text-[1.0625rem]">
+              Fra terrasse og rehabilitering til tilbygg, fasader, vinduer og
+              dører. Vi hjelper deg å finne gode løsninger for huset ditt – og
+              utfører arbeidet med fagkunnskap og omtanke for detaljene.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/prisestimat" className="btn btn-light">
+                Få prisestimat
+                <span className="btn-arrow"><Arrow /></span>
+              </Link>
+              <Link href="/kontakt?type=tilbud" className="btn btn-outline-light">
+                Be om tilbud
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Utviklingsstripe — rett etter hero-en, ingen luft imellom. */}
+      {/* Utviklingsstripe — rett under hero-en, som avtalt. */}
       <UnderConstructionBanner />
 
-      {/* 2. FEATURED REAL PROJECT — only if a real project exists */}
-      {hasRealProjects && featured[0] ? (
-        <section className="relative overflow-hidden bg-ink text-bone">
-          <Link
-            href={`/prosjekter/${featured[0].slug}`}
-            className="group block"
-          >
-            <div
-              className="relative flex min-h-[70svh] w-full items-end overflow-hidden"
-            >
-              <div
-                aria-hidden
-                className="absolute inset-0 transition-transform duration-[1400ms] ease-swoop group-hover:scale-[1.03]"
-                style={{
-                  background: featured[0].gradient,
-                  backgroundImage: featured[0].heroImage
-                    ? `url(${featured[0].heroImage}), ${featured[0].gradient}`
-                    : featured[0].gradient,
-                  backgroundSize: "cover",
-                  backgroundPosition: featured[0].heroImagePosition ?? "center"
-                }}
-              />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
-              <div className="relative z-10 mx-auto flex w-full max-w-[var(--page-max)] flex-col gap-8 px-6 py-20 md:flex-row md:items-end md:justify-between md:px-10 md:py-28">
-                <div>
-                  <p className="eyebrow text-bone/70">Utvalgt prosjekt</p>
-                  <h2 className="headline mt-4 text-[clamp(2rem,5vw,4.5rem)]">
-                    {featured[0].title}
-                  </h2>
-                  <p className="mt-3 text-bone/80">
-                    {featured[0].category} · {featured[0].location}
-                  </p>
-                  {featured[0].shortDescription ? (
-                    <p className="mt-6 max-w-xl text-bone/85">
-                      {featured[0].shortDescription}
-                    </p>
-                  ) : null}
-                </div>
-                <span className="eyebrow uline self-end text-bone">
-                  Se prosjekt →
-                </span>
-              </div>
-            </div>
-          </Link>
-        </section>
-      ) : null}
-
-      {/* 4. SERVICES — Multiform-inspired horizontal slider */}
-      <section className="py-28 md:py-40">
-        <div className="mx-auto mb-14 flex max-w-[var(--page-max)] flex-col gap-8 px-6 md:mb-20 md:flex-row md:items-end md:justify-between md:px-10">
-          <div>
-            <h2 className="headline text-[clamp(2.25rem,5vw,4.25rem)]">
-              Det vi gjør.
-            </h2>
-          </div>
-          <Link href="/tjenester" className="uline eyebrow">
-            Alle tjenester →
-          </Link>
-        </div>
-        <ServicesSlider />
-      </section>
-
-      {/* 5. SELECTED PROJECTS */}
-      <section className="bg-ink text-bone">
-        <div className="mx-auto max-w-[var(--page-max)] px-6 py-28 md:px-10 md:py-40">
-          <div className="mb-16 flex items-end justify-between">
-            <div>
-              <h2 className="headline text-[clamp(2.25rem,5vw,4.25rem)]">
-                Utvalgt arbeid.
-              </h2>
-            </div>
-            {hasRealProjects ? (
-              <Link href="/prosjekter" className="uline eyebrow text-bone/90">
-                Alle prosjekter →
-              </Link>
-            ) : null}
-          </div>
-          {hasRealProjects ? (
-            <FeaturedProjectsMosaic projects={featured} />
-          ) : (
-            <div className="border border-bone/15 py-24 text-center">
-              <p className="eyebrow text-bone/60">
-                Prosjektbilder legges ut fortløpende
-              </p>
-              <p className="mx-auto mt-6 max-w-md text-bone/75">
-                Vi jobber nå med å samle og publisere ferdige prosjekter fra
-                Bergen og omegn. Ta gjerne kontakt for
-                referanser i mellomtiden.
-              </p>
-              <Link
-                href="/kontakt"
-                className="uline mt-10 inline-block eyebrow text-bone"
-              >
-                Be om referanser →
-              </Link>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 6. PRICE ESTIMATOR CTA */}
-      <section className="mx-auto max-w-[var(--page-max)] px-6 py-28 md:px-10 md:py-40">
-        <div className="grid gap-14 md:grid-cols-12">
-          <div className="md:col-span-10 md:col-start-2">
-            <h2 className="headline text-[clamp(2rem,5vw,4.25rem)]">
-              Lurer du på hva prosjektet kan koste?
-            </h2>
-            <p className="mt-8 max-w-2xl text-lg text-ink/80">
-              Beskriv arbeidet linje for linje, så gir vi deg et veiledende
-              prisestimat basert på prosjektets størrelse, valgte løsninger og
-              opplysningene du legger inn. Estimatet er ikke bindende — endelig
-              pris avtales etter befaring.
-            </p>
-            <Link
-              href="/prisestimat"
-              className="group mt-10 inline-flex items-center gap-3 border border-ink px-7 py-4 eyebrow press hover:bg-ink hover:text-bone"
-            >
-              Beregn pris
-              <span aria-hidden className="transition-transform duration-500 ease-swoop group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. SLIK JOBBER VI */}
-      <section className="border-t border-ink/10">
-        <div className="mx-auto max-w-[var(--page-max)] px-6 py-28 md:px-10 md:py-40">
-          <div className="mb-14 flex flex-col gap-4 md:mb-20 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h2 className="headline text-[clamp(2.25rem,5vw,4.25rem)]">
-                Slik jobber vi.
-              </h2>
-            </div>
-          </div>
-          <ol className="grid gap-x-10 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-            {processSteps.map((s) => (
-              <li key={s.t}>
-                <h3 className="headline mt-4 text-2xl md:text-3xl">{s.t}</h3>
-                <p className="mt-3 text-ink/75">{s.b}</p>
+      {/* 2. TJENESTER I ÉN LINJE — besoekende ser med en gang hva vi gjoer. */}
+      <nav aria-label="Tjenester">
+        <div className="mx-auto flex max-w-[var(--page-max)] flex-col gap-3 px-6 py-6 md:flex-row md:items-center md:gap-10 md:px-10">
+          <span className="label shrink-0 text-muted">Tjenester</span>
+          <ul className="flex flex-wrap gap-x-6 gap-y-1 md:gap-x-8">
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/tjenester/${s.slug}`} className="link-line inline-block py-2 text-[0.9375rem] text-charcoal">
+                  {s.title}
+                </Link>
               </li>
             ))}
-          </ol>
+          </ul>
+        </div>
+      </nav>
+
+      {/* 3. HOLDNING — én stor setning, slik firmaet faktisk jobber. */}
+      <section className="mx-auto max-w-[var(--page-max)] px-6 py-16 md:px-10 md:py-28">
+        <div className="grid md:grid-cols-12">
+          <Reveal className="md:col-span-9 md:col-start-4">
+            <p className="t-statement">
+              Et byggeprosjekt handler om mer enn det ferdige resultatet. Du
+              skal også forstå hva som blir gjort, hvorfor vi anbefaler
+              bestemte løsninger, og hva valgene betyr for huset ditt.{" "}
+              <span className="text-muted">
+                Vi tror gode resultater begynner med gode samtaler.
+              </span>
+            </p>
+          </Reveal>
         </div>
       </section>
 
-      {/* 8. CRAFTSMANSHIP / DETAILS */}
-      <section className="bg-ink text-bone">
-        <div className="mx-auto max-w-[var(--page-max)] px-6 py-28 md:px-10 md:py-40">
-          <div className="grid gap-14 md:grid-cols-12">
-            <div className="md:col-span-4">
-              <h2 className="headline text-[clamp(2rem,5vw,4.25rem)]">
-                Det som ikke vises.
+      {/* 4. TJENESTER — karusell med sentrert overskrift. */}
+      <ServicesCarousel />
+
+      {/* 5. SLIK JOBBER VI — rulle-fortelling i fem steg. */}
+      <ProcessStory />
+
+      {/* 6. DET SOM IKKE VISES — den ene moerke seksjonen. */}
+      <section className="bg-night text-paper">
+        <div className="mx-auto max-w-[var(--page-max)] px-6 py-20 md:px-10 md:py-28">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <Reveal className="lg:col-span-7">
+              <h2 className="display t-section">
+                Det som <span className="serif-accent">ikke</span> vises.
               </h2>
-              <p className="mt-8 max-w-md text-bone/75">
-                De viktigste beslutningene på et byggeprosjekt tas før
-                overflaten kommer på. Vi bruker tid der.
+            </Reveal>
+            <Reveal delay={100} className="max-w-md lg:col-span-4 lg:col-start-9">
+              <p className="text-paper/80">
+                De viktigste beslutningene i et byggeprosjekt tas ofte før
+                overflatene kommer på. Det er her godt håndverk virkelig betyr
+                noe.
+              </p>
+            </Reveal>
+          </div>
+          {/* Fire detaljer i luft, uten rammer, tall eller linjer. */}
+          <ul className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
+            {craftDetails.map((d, i) => (
+              <Reveal as="li" key={d.k} delay={i * 90}>
+                <h3 className="display text-[1.375rem] leading-tight">{d.k}</h3>
+                <p className="mt-3 text-paper/80">{d.b}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 7. PRISESTIMAT */}
+      <section className="mx-auto max-w-[var(--page-max)] px-6 py-20 md:px-10 md:py-28">
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-6">
+            <h2 className="display t-section max-w-[16ch]">Lurer du på hva prosjektet kan koste?</h2>
+          </Reveal>
+          <Reveal delay={120} className="lg:col-span-5 lg:col-start-8">
+            <p className="text-[1.0625rem] leading-relaxed text-charcoal/80">
+              Legg inn det du ønsker å få gjort, så får du et veiledende
+              prisestimat basert på opplysningene dine.
+            </p>
+            <p className="mt-4 text-[1.0625rem] leading-relaxed text-charcoal/80">
+              Det gir deg et utgangspunkt før vi snakker sammen. Estimatet er
+              ikke bindende, og endelig pris fastsettes i et skriftlig tilbud
+              etter nærmere vurdering eller befaring.
+            </p>
+            <Link href="/prisestimat" className="btn btn-dark mt-8">
+              Beregn pris
+              <span className="btn-arrow"><Arrow /></span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 8. HAANDVERKET BAK — om firmaet, prosjekter og omtaler. Ingen
+          oppdiktede prosjekter eller omtaler: tomme tilstander er aerlige. */}
+      <section>
+        <div className="mx-auto max-w-[var(--page-max)] px-6 pb-20 pt-4 md:px-10 md:pb-28 md:pt-8">
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-8">
+            <Reveal className="lg:col-span-5">
+              <h2 className="display t-section max-w-[16ch]">Tømreren bak navnet.</h2>
+            </Reveal>
+            <div className="grid gap-12 sm:grid-cols-2 sm:gap-8 lg:col-span-6 lg:col-start-7">
+              <Reveal delay={80}>
+                <p>
+                  Bak Tømrer Kawiche står Gabriel Kawiche, faglært tømrer med
+                  base på Myking i Alver.
+                </p>
+                <p className="mt-4">
+                  For Gabriel handler tømrerfaget om mer enn å bygge noe nytt.
+                  Det handler også om å forstå huset som allerede står der,
+                  velge materialer som passer, og gjøre arbeidet på en måte han
+                  kan stå inne for.
+                </p>
+                <figure className="mt-6">
+                  <blockquote className="display text-[1.125rem] leading-snug md:text-[1.25rem]">
+                    «Jeg liker å være tett på prosjektene jeg tar på meg. Som
+                    hovedregel følger jeg arbeidet selv fra første befaring til vi
+                    er ferdige. For meg er det viktig at du vet hvem du har med å
+                    gjøre, og at vi kan snakke åpent sammen underveis.»
+                  </blockquote>
+                  <figcaption className="mt-3 text-[0.9375rem] text-muted">— Gabriel Kawiche</figcaption>
+                </figure>
+                <Link href="/om-oss" className="mt-5 inline-flex items-center gap-2 text-[0.9375rem]">
+                  <span className="link-line">Om Tømrer Kawiche</span>
+                  <Arrow />
+                </Link>
+              </Reveal>
+              <Reveal delay={160}>
+                <p className="text-muted">
+                  Vi viser gjerne arbeid vi har utført. Se våre prosjekter, eller
+                  ta kontakt dersom du ønsker å høre mer om tidligere oppdrag og
+                  mulige referanser.
+                </p>
+                <Link href="/prosjekter" className="mt-5 inline-flex items-center gap-2 text-[0.9375rem]">
+                  <span className="link-line">Se våre prosjekter</span>
+                  <Arrow />
+                </Link>
+              </Reveal>
+            </div>
+          </div>
+          {hasRealProjects ? (
+            <div className="mt-20">
+              <FeaturedProjectsMosaic projects={featured} />
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      {/* 9. AVSLUTNING — fotografi over hele bredden. */}
+      <section className="relative isolate flex min-h-[60svh] items-end overflow-hidden bg-night text-paper">
+        <Image
+          src="/videos/hero-poster.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="-z-10 object-cover"
+          style={{ objectPosition: "50% 70%" }}
+        />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-night/85 via-night/40 to-night/20" />
+        <div aria-hidden className="grain absolute inset-0 -z-10" />
+        <div className="mx-auto w-full max-w-[var(--page-max)] px-6 py-16 md:px-10 md:py-24">
+          <Reveal>
+            <h2 className="display t-section max-w-[16ch]">Fortell oss hva du tenker på.</h2>
+          </Reveal>
+          <Reveal delay={120} className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-md space-y-3 text-paper/85">
+              <p>
+                Kanskje har du tegningene klare. Kanskje har du bare en idé du
+                ønsker å undersøke.
+              </p>
+              <p>
+                Du trenger ikke ha alle svarene før du tar kontakt. Noen
+                setninger om prosjektet er nok til å starte samtalen.
+              </p>
+              <p>
+                Vi svarer normalt innen én virkedag og avtaler gjerne en
+                uforpliktende befaring. Eventuelle kostnader for befaring
+                avklares på forhånd.
               </p>
             </div>
-            <ul className="md:col-span-8 grid gap-10 md:grid-cols-2">
-              {craftDetails.map((d, i) => (
-                <li key={d.k} className="border-t border-bone/15 pt-8">
-                  <h3 className="headline text-2xl md:text-3xl">{d.k}</h3>
-                  <p className="mt-3 text-bone/80">{d.b}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          {/* TODO: ADD REAL DETAIL PHOTOGRAPHS (close-ups of joints, flashing, transitions) — drop under public/images/details/ and render a small grid here */}
-        </div>
-      </section>
-
-      {/* 9. ABOUT PREVIEW */}
-      <section className="mx-auto max-w-[var(--page-max)] px-6 py-28 md:px-10 md:py-40">
-        <div className="grid gap-14 md:grid-cols-12">
-          <div className="md:col-span-10 md:col-start-2">
-            <h2 className="headline text-[clamp(2rem,5vw,4.25rem)]">
-              Håndverket bak Tømrer Kawiche.
-            </h2>
-            <p className="mt-8 max-w-2xl text-lg text-ink/80">
-              Tømrer Kawiche er bygget rundt nøye utførelse, praktiske
-              løsninger og arbeid som er ment å vare. Bak firmaet står
-              Gabriel Kawiche — som tar oppdrag der han kan følge jobben
-              hele veien, fra første befaring til siste kontroll.
-            </p>
-            <Link
-              href="/om-oss"
-              className="uline mt-10 inline-block eyebrow"
-            >
-              Om Tømrer Kawiche →
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. REVIEWS — empty state until real testimonials */}
-      <section className="border-t border-ink/10">
-        <div className="mx-auto max-w-[var(--page-max)] px-6 py-24 md:px-10 md:py-32">
-          <div className="mb-10 flex items-end justify-between">
-            <div>
-              <h2 className="headline text-[clamp(2rem,4.5vw,3.5rem)]">
-                Ord fra kundene.
-              </h2>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/kontakt?type=tilbud" className="btn btn-light">
+                Start forespørsel
+                <span className="btn-arrow"><Arrow /></span>
+              </Link>
+              <Link href="/prisestimat" className="btn btn-outline-light">
+                Få prisestimat
+              </Link>
             </div>
-          </div>
-          {/* TODO: ADD REAL CUSTOMER TESTIMONIALS — replace this empty state with a two- or three-column quote grid once verified reviews are collected */}
-          <div className="border border-ink/10 py-16 text-center">
-            <p className="eyebrow text-ink/50">
-              Vi samler omtaler fra kunder
-            </p>
-            <p className="mx-auto mt-6 max-w-md text-ink/70">
-              Vi legger ut kundeomtaler etter hvert som de kommer inn. Ta
-              gjerne kontakt for å få referanser fra tidligere prosjekter.
-            </p>
-          </div>
+          </Reveal>
         </div>
       </section>
-
-      {/* 11. FINAL CTA */}
-      <section className="mx-auto max-w-[var(--page-max)] px-6 py-28 md:px-10 md:py-40">
-        <div className="rule mb-16" />
-        <div className="flex flex-col items-start justify-between gap-10 md:flex-row md:items-end">
-          <div>
-            <h2 className="headline text-[clamp(2.25rem,7vw,5.5rem)]">
-              Har du et prosjekt i tankene?
-            </h2>
-            <p className="mt-6 max-w-xl text-ink/75">
-              Send en kort beskrivelse, så tar vi kontakt for befaring eller
-              tilbud.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-6">
-            <Link
-              href="/kontakt?type=tilbud"
-              className="group inline-flex items-center gap-3 border border-ink bg-ink px-7 py-4 eyebrow text-bone press hover:bg-transparent hover:text-ink"
-            >
-              Start forespørsel
-              <span aria-hidden className="transition-transform duration-500 ease-swoop group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
-            <Link
-              href="/prisestimat"
-              className="group inline-flex items-center gap-3 eyebrow text-ink"
-            >
-              <span className="uline">Få prisestimat</span>
-              <span aria-hidden className="transition-transform duration-500 ease-swoop group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }

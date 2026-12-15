@@ -123,7 +123,7 @@ export default function ServicesSlider() {
             data-slide
             aria-roledescription="slide"
             aria-label={`${i + 1} av ${services.length} — ${s.title}`}
-            className="group relative flex-none snap-start overflow-hidden text-bone"
+            className="group relative flex-none snap-start overflow-hidden text-paper"
             style={{
               // 82vw mobile, ~40vw desktop, cap width so it looks right on large screens
               width: "min(82vw, 28rem)",
@@ -151,7 +151,7 @@ export default function ServicesSlider() {
 
             <div
               aria-hidden
-              className="noise absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent"
+              className="noise absolute inset-0 bg-gradient-to-t from-night/70 via-night/10 to-transparent"
             />
 
             <div className="relative z-10 flex h-full flex-col justify-between p-6 md:p-8">
@@ -161,8 +161,8 @@ export default function ServicesSlider() {
                 <h3 className="headline text-[clamp(1.75rem,4.2vw,2.75rem)] leading-[0.98]">
                   {s.title}
                 </h3>
-                <p className="mt-4 max-w-xs text-sm text-bone/80">{s.lede}</p>
-                <span className="uline mt-6 inline-block eyebrow text-bone">
+                <p className="mt-4 max-w-xs text-sm text-paper/85">{s.lede}</p>
+                <span className="uline mt-6 inline-block eyebrow text-paper">
                   Utforsk →
                 </span>
               </div>
@@ -186,7 +186,7 @@ export default function ServicesSlider() {
             onClick={() => goTo(index - 1)}
             aria-label="Forrige tjeneste"
             disabled={index === 0}
-            className="group flex min-h-[44px] items-center text-ink/75 transition-colors duration-500 ease-swoop hover:text-ink disabled:opacity-30 disabled:hover:text-ink/75"
+            className="group flex min-h-[44px] items-center text-charcoal/75 transition-colors duration-500 ease-swoop hover:text-charcoal disabled:opacity-30 disabled:hover:text-charcoal/75"
           >
             <span className="transition-transform duration-500 ease-swoop group-hover:-translate-x-[5px] group-disabled:translate-x-0">
               <SliderArrow direction="prev" />
@@ -197,7 +197,7 @@ export default function ServicesSlider() {
             onClick={() => goTo(index + 1)}
             aria-label="Neste tjeneste"
             disabled={index === services.length - 1}
-            className="group flex min-h-[44px] items-center text-ink/75 transition-colors duration-500 ease-swoop hover:text-ink disabled:opacity-30 disabled:hover:text-ink/75"
+            className="group flex min-h-[44px] items-center text-charcoal/75 transition-colors duration-500 ease-swoop hover:text-charcoal disabled:opacity-30 disabled:hover:text-charcoal/75"
           >
             <span className="transition-transform duration-500 ease-swoop group-hover:translate-x-[5px] group-disabled:translate-x-0">
               <SliderArrow direction="next" />
