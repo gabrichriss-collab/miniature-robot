@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import HamburgerOverlay from "./HamburgerOverlay";
 import MenuMark from "./MenuMark";
 
@@ -17,6 +17,8 @@ const DARK_HERO_ROUTES = new Set<string>(["/"]);
 export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const closeMenu = useCallback(() => setOpen(false), []);
   const [scrolled, setScrolled] = useState(false);
   /** Har hero-en (forsidens film) passert under headeren? */
   const [pastHero, setPastHero] = useState(false);
@@ -155,6 +157,8 @@ export default function Nav() {
               merket, som er hele trykkfeltet. Ingen ramme, ingen flate,
               ingen sirkel — knappen ER streken. */}
           <button
+            ref={toggleRef}
+            type="button"
             aria-label={open ? "Lukk meny" : "Åpne meny"}
             aria-expanded={open}
             aria-controls="hovedmeny"
@@ -204,7 +208,7 @@ export default function Nav() {
         </div>
       </header>
 
-      <HamburgerOverlay open={open} onClose={() => setOpen(false)} />
+      <HamburgerOverlay open={open} onClose={closeMenu} toggleRef={toggleRef} />
     </>
   );
 }
