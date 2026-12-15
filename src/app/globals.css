@@ -746,3 +746,164 @@ header button:focus-visible {
     transform: none;
   }
 }
+
+
+/* --- Tjeneste-karusell (ServicesCarousel.tsx) ------------------------ */
+.carousel-track {
+  --slide-w: min(78vw, 22rem);
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding-inline: calc((100% - var(--slide-w)) / 2);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.carousel-track:focus-visible {
+  outline: 2px solid rgb(var(--c-charcoal));
+  outline-offset: -2px;
+}
+.carousel-slide {
+  flex: none;
+  width: var(--slide-w);
+  scroll-snap-align: center;
+}
+.carousel-caption {
+  padding-top: 1.25rem;
+  opacity: 0;
+  transform: translate3d(0, 0.5rem, 0);
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+.carousel-slide.is-active .carousel-caption {
+  opacity: 1;
+  transform: none;
+}
+@media (min-width: 768px) {
+  .carousel-track {
+    --slide-w: clamp(20rem, 28vw, 26rem);
+    gap: 2.5rem;
+  }
+  .carousel-media {
+    transform-origin: top center;
+    transform: translate3d(var(--shift, 0%), 0, 0) scale(0.58);
+    transition: transform 900ms var(--ease-out);
+  }
+  .carousel-slide.is-active .carousel-media {
+    transform: none;
+  }
+  /* Etiketten i et nedskalert nabobilde skaleres opp tilsvarende, saa
+     den leses i samme lille stoerrelse (13 px) paa alle bildene. */
+  .carousel-slide:not(.is-active) .carousel-label {
+    font-size: calc(0.8125rem / 0.58);
+    top: calc(1rem / 0.58);
+  }
+}
+.carousel-label {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+.carousel-btn {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  color: rgb(var(--c-charcoal));
+}
+.carousel-btn-face {
+  display: inline-flex;
+  height: 2rem;
+  width: 2rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgb(var(--c-surface));
+  transition: background-color 300ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+.carousel-btn:hover .carousel-btn-face {
+  background: rgb(var(--c-line));
+}
+.carousel-btn:disabled .carousel-btn-face {
+  opacity: 0.35;
+}
+.carousel-dot-hit {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  padding-inline: 2px;
+}
+.carousel-dot {
+  display: block;
+  height: 4px;
+  width: 4px;
+  border-radius: 9999px;
+  background: rgb(var(--c-charcoal) / 0.28);
+  transition: width 500ms var(--ease-out), background-color 500ms var(--ease-out);
+}
+.carousel-dot.is-active {
+  width: 18px;
+  background: rgb(var(--c-charcoal));
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel-caption,
+  .carousel-media,
+  .carousel-dot {
+    transition: none;
+  }
+}
+
+/* --- «Slik jobber vi» som rulle-fortelling (ProcessStory.tsx) -------- */
+.story .story-scroll {
+  display: none;
+}
+.story[data-js="on"] .story-static {
+  display: none;
+}
+.story[data-js="on"] .story-scroll {
+  display: block;
+  position: relative;
+  /* Én skjermhoeyde for selve visningen + rulleavstand for stegene. */
+  height: calc(100svh + 4 * 45svh);
+}
+@media (min-width: 1024px) {
+  .story[data-js="on"] .story-scroll {
+    height: calc(100svh + 4 * 70svh);
+  }
+}
+.story-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+/* Alle stegene ligger i samme rute, oppaa hverandre. */
+.story-stage {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translate3d(0, 2rem, 0);
+  transition: opacity 600ms var(--ease-out), transform 900ms var(--ease-out);
+  pointer-events: none;
+}
+.story-stage.is-before {
+  transform: translate3d(0, -2rem, 0);
+}
+.story-stage.is-active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  /* Det nye steget venter til det gamle nesten er borte — aldri to
+     tekster oppaa hverandre. */
+  transition-delay: 220ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .story[data-js="on"] .story-static {
+    display: block;
+  }
+  .story[data-js="on"] .story-scroll {
+    display: none;
+  }
+}

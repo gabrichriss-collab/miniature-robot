@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
+import ServicesCarousel from "@/components/ServicesCarousel";
+import ProcessStory from "@/components/ProcessStory";
 import FeaturedProjectsMosaic from "@/components/FeaturedProjectsMosaic";
 import UnderConstructionBanner from "@/components/UnderConstructionBanner";
 import HeroVideo from "@/components/HeroVideo";
@@ -13,37 +15,12 @@ import Reveal from "@/components/Reveal";
    omtaler eller sertifiseringer. Se globals.css for typografi (.display,
    .serif-accent, .t-*) og bevegelse (.line-mask, .rv). */
 
-const processSteps = [
-  {
-    t: "Forespørsel",
-    b: "Du beskriver prosjektet — via kontaktskjema, telefon eller prisestimat-verktøyet."
-  },
-  {
-    t: "Befaring",
-    b: "Vi kommer på befaring, ser på eksisterende forhold og går gjennom praktiske løsninger og materialer."
-  },
-  {
-    t: "Tilbud",
-    b: "Du får et skriftlig tilbud med tydelig omfang, timepris og materialkostnader."
-  },
-  {
-    t: "Utførelse",
-    b: "Arbeidet utføres etter avtalt løsning og fremdrift. Du får jevnlige oppdateringer underveis."
-  },
-  {
-    t: "Ferdigstillelse",
-    b: "Vi går gjennom prosjektet sammen før overlevering og retter opp eventuelle merknader."
-  }
-];
-
 const craftDetails = [
   { k: "Skjøter", b: "Presise treskjøter der de vises, skjulte innfestinger der de ikke skal vises." },
   { k: "Lufting", b: "Riktig luftespalte bak kledning og over isolasjon — huset må puste." },
   { k: "Tetting", b: "Vindsperre og dampsperre uten hull. Vannbrett som leder vann bort fra konstruksjon." },
   { k: "Overganger", b: "Der gammelt møter nytt — foringer, gerikter og beslag som holder over tid." }
 ];
-
-const bySlug = (slug: string) => services.find((s) => s.slug === slug)!;
 
 function Arrow() {
   return (
@@ -53,58 +30,9 @@ function Arrow() {
   );
 }
 
-/** Tjeneste med fotografi: stort bilde, kort bildetekst under. */
-function ServiceFigure({
-  slug,
-  index,
-  aspect,
-  sizes,
-  className = "",
-  delay = 0
-}: {
-  slug: string;
-  index: number;
-  aspect: string;
-  sizes: string;
-  className?: string;
-  delay?: number;
-}) {
-  const s = bySlug(slug);
-  return (
-    <Link href={`/tjenester/${s.slug}`} className={`zoom-parent group block ${className}`}>
-      <Reveal variant="image" delay={delay} className={`relative w-full overflow-hidden bg-surface ${aspect}`}>
-        <div className="rv-media absolute inset-0">
-          <div className="zoom-child absolute inset-0">
-            <Image
-              src={s.image!}
-              alt={s.imageAlt ?? s.title}
-              fill
-              sizes={sizes}
-              className="object-cover"
-              style={{ objectPosition: s.imagePosition ?? "center" }}
-            />
-          </div>
-        </div>
-      </Reveal>
-      <Reveal delay={delay + 120} className="mt-5 grid grid-cols-[2.5rem_1fr] gap-x-2 md:mt-6">
-        <span className="label pt-1.5 text-muted">{String(index).padStart(2, "0")}</span>
-        <div>
-          <h3 className="display text-[1.75rem] leading-tight md:text-[2.125rem]">{s.title}</h3>
-          <p className="mt-2 max-w-[34rem] text-muted">{s.lede}</p>
-          <span className="mt-4 inline-flex items-center gap-2 text-[0.9375rem] text-charcoal">
-            <span className="link-line group-hover:[background-size:100%_1px]">Les mer</span>
-            <Arrow />
-          </span>
-        </div>
-      </Reveal>
-    </Link>
-  );
-}
-
 export default function Home() {
   const featured = projects.slice(0, 4);
   const hasRealProjects = projects.length > 0;
-  const textOnly = services.filter((s) => !s.image);
 
   return (
     <div data-theme="white" className="bg-paper text-charcoal">
@@ -214,102 +142,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. DET VI GJOER — redaksjonelt bildeoppsett med de ekte bildene. */}
-      <section className="mx-auto max-w-[var(--page-max)] px-6 pb-24 md:px-10 md:pb-40">
-        <div className="mb-12 grid gap-6 md:mb-20 md:grid-cols-12 md:items-end">
-          <Reveal className="md:col-span-7">
-            <h2 className="display t-xl">Det vi gjør.</h2>
-          </Reveal>
-          <Reveal delay={100} className="md:col-span-4 md:col-start-9">
-            <p className="text-muted">
-              Vi tar oppdrag der vi kan følge jobben hele veien, fra første
-              befaring til siste kontroll.
-            </p>
-            <Link href="/tjenester" className="mt-4 inline-flex items-center gap-2 text-[0.9375rem]">
-              <span className="link-line">Alle tjenester</span>
-              <Arrow />
-            </Link>
-          </Reveal>
-        </div>
+      {/* 4. TJENESTER — karusell med sentrert overskrift. */}
+      <ServicesCarousel />
 
-        {/* Rad 1: terrassen over hele bredden. */}
-        <ServiceFigure
-          slug="terrasse-og-uterom"
-          index={3}
-          aspect="aspect-[4/5] sm:aspect-[16/9]"
-          sizes="(min-width: 1408px) 1328px, 100vw"
-        />
-
-        {/* Rad 2: to staaende bilder, forskjoevet i hoeyde. */}
-        <div className="mt-20 grid gap-20 md:mt-32 md:grid-cols-12 md:gap-8">
-          <ServiceFigure
-            slug="fasade"
-            index={4}
-            aspect="aspect-[3/4]"
-            sizes="(min-width: 768px) 40vw, 100vw"
-            className="md:col-span-5"
-          />
-          <ServiceFigure
-            slug="vinduer-og-dorer"
-            index={5}
-            aspect="aspect-[3/4]"
-            sizes="(min-width: 768px) 45vw, 100vw"
-            className="md:col-span-6 md:col-start-7 md:mt-40"
-            delay={120}
-          />
-        </div>
-
-        {/* Rad 3: innvendig + tjenestene som ennaa ikke har bilde. */}
-        <div className="mt-20 grid gap-16 md:mt-32 lg:grid-cols-12 lg:gap-8">
-          <ServiceFigure
-            slug="innvendig"
-            index={6}
-            aspect="aspect-[4/5]"
-            sizes="(min-width: 1024px) 55vw, 100vw"
-            className="lg:col-span-7"
-          />
-          <div className="lg:col-span-4 lg:col-start-9 lg:self-end">
-            <Reveal>
-              <p className="label text-muted">Også</p>
-            </Reveal>
-            <ul className="mt-4 border-t border-line">
-              {textOnly.map((s) => (
-                <Reveal as="li" key={s.slug} className="border-b border-line">
-                  <Link href={`/tjenester/${s.slug}`} className="group flex items-start justify-between gap-6 py-6">
-                    <div>
-                      <h3 className="display text-[1.75rem] leading-tight">{s.title}</h3>
-                      <p className="mt-2 text-muted">{s.lede}</p>
-                    </div>
-                    <span className="mt-2 shrink-0 transition-transform duration-500 group-hover:translate-x-1">
-                      <Arrow />
-                    </span>
-                  </Link>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. SLIK JOBBER VI — lys graa flate, fem steg paa linje. */}
-      <section className="bg-surface">
-        <div className="mx-auto max-w-[var(--page-max)] px-6 py-24 md:px-10 md:py-36">
-          <Reveal>
-            <h2 className="display t-xl">Slik jobber vi.</h2>
-          </Reveal>
-          <ol className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 md:mt-20 lg:grid-cols-5">
-            {processSteps.map((s, i) => (
-              <Reveal as="li" key={s.t} delay={i * 90} className="border-t border-charcoal/20 pt-6">
-                <span aria-hidden className="display block text-[2.75rem] text-charcoal/30">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="display mt-8 text-[1.5rem] leading-tight">{s.t}</h3>
-                <p className="mt-3 text-muted">{s.b}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </section>
+      {/* 5. SLIK JOBBER VI — rulle-fortelling i fem steg. */}
+      <ProcessStory />
 
       {/* 6. DET SOM IKKE VISES — den ene moerke seksjonen. */}
       <section className="bg-night text-paper">
