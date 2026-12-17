@@ -86,7 +86,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="nb-NO" className={`${display.variable} ${body.variable}`}>
-      <body className="min-h-screen bg-bone text-ink antialiased">
+      <body className="min-h-screen bg-paper text-charcoal antialiased">
         <JsonLd />
         <Nav />
         <main className="pb-14 lg:pb-0">{children}</main>

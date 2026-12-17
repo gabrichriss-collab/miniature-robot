@@ -52,10 +52,9 @@ export default function OmOssPage() {
 
       {/* Gabriel intro */}
       <section className="mx-auto max-w-[var(--page-max)] px-6 pb-24 md:px-10 md:pb-32">
-        <div className="rule mb-16" />
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className="eyebrow">Bak firmaet</p>
+            <h2 className="display t-sub">Bak firmaet</h2>
           </div>
           <div className="md:col-span-8 space-y-6 text-lg text-ink/85">
             <p>
@@ -79,14 +78,14 @@ export default function OmOssPage() {
       </section>
 
       {/* Philosophy */}
-      <section className="bg-ink text-bone">
+      <section className="bg-surface">
         <div className="mx-auto max-w-[var(--page-max)] px-6 py-24 md:px-10 md:py-32">
-          <p className="eyebrow mb-16 text-bone/70">Filosofien</p>
+          <h2 className="display t-sub mb-10 md:mb-14">Filosofien</h2>
           <div className="grid gap-14 md:grid-cols-2 lg:grid-cols-4">
             {philosophy.map((v) => (
               <article key={v.t}>
-                <h3 className="headline text-3xl md:text-4xl">{v.t}</h3>
-                <p className="mt-4 text-bone/75">{v.b}</p>
+                <h3 className="display text-[1.375rem] leading-tight md:text-[1.5rem]">{v.t}</h3>
+                <p className="mt-3 text-ink/75">{v.b}</p>
               </article>
             ))}
           </div>
@@ -97,7 +96,7 @@ export default function OmOssPage() {
       <section className="mx-auto max-w-[var(--page-max)] px-6 py-24 md:px-10 md:py-32">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className="eyebrow">Kvalifikasjoner</p>
+            <h2 className="display t-sub">Kvalifikasjoner</h2>
             <p className="mt-6 max-w-sm text-ink/70">
               Bare verifiserte kvalifikasjoner — dokumentasjon kan sendes
               på forespørsel.
@@ -105,8 +104,8 @@ export default function OmOssPage() {
           </div>
           <ul className="md:col-span-8 grid gap-6 md:grid-cols-2">
             {qualifications.map((q) => (
-              <li key={q.t} className="border-t border-ink/10 pt-5">
-                <p className="headline text-2xl">{q.t}</p>
+              <li key={q.t}>
+                <p className="display text-[1.375rem] leading-tight">{q.t}</p>
                 <p className="mt-2 text-sm text-ink/70">{q.b}</p>
               </li>
             ))}
@@ -116,14 +115,13 @@ export default function OmOssPage() {
 
       {/* Signature */}
       <section className="mx-auto max-w-[var(--page-max)] px-6 pb-24 md:px-10 md:pb-32">
-        <div className="rule mb-16" />
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-          <p className="headline text-[clamp(1.75rem,4vw,3rem)] italic text-ink/80">
+          <p className="serif-accent text-[clamp(1.5rem,1.2rem+1.4vw,2.25rem)] leading-tight text-ink/80">
             Spread love for a good handverk.
           </p>
           <Link
             href="/kontakt?type=tilbud"
-            className="group inline-flex items-center gap-3 border border-ink px-7 py-4 eyebrow press hover:bg-ink hover:text-bone"
+            className="btn btn-outline group"
           >
             Be om tilbud
             <span aria-hidden className="transition-transform duration-500 ease-swoop group-hover:translate-x-1">

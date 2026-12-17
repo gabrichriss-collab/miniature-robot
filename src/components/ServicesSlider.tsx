@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { services } from "@/data/services";
+import { servicesInHomeOrder as services } from "@/data/services";
 import SliderArrow from "./SliderArrow";
 
 /**
@@ -60,38 +60,56 @@ export default function ServicesSlider() {
     };
   }, [stepPx]);
 
+  /* Dra med mus (PC). Paa beroeringsskjerm haandterer nettleseren selv
+     sveipet med vanlig vannrett rulling, saa vi blander oss ikke inn der.
+
+     VIKTIG for at klikk skal virke: pekeren fanges (setPointerCapture)
+     foerst NAAR man faktisk har dratt mer enn noen piksler. Fanges den
+     allerede ved trykk, sender nettleseren klikket til sporet i stedet
+     for til kortet, og kortet aapner seg ikke. */
+  const DRAG_THRESHOLD = 6;
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
     const track = trackRef.current;
     if (!track) return;
     isDown.current = true;
     dragMoved.current = false;
     startX.current = e.clientX;
     startScroll.current = track.scrollLeft;
-    track.setPointerCapture(e.pointerId);
   };
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isDown.current || !trackRef.current) return;
+    const track = trackRef.current;
+    if (!isDown.current || !track) return;
     const dx = e.clientX - startX.current;
-    if (Math.abs(dx) > 4) dragMoved.current = true;
-    trackRef.current.scrollLeft = startScroll.current - dx;
+    if (!dragMoved.current) {
+      if (Math.abs(dx) < DRAG_THRESHOLD) return;
+      dragMoved.current = true;
+      track.setPointerCapture(e.pointerId);
+      // Under draget: ingen myk rulling eller snapping, ellers henger
+      // sporet etter musa.
+      track.style.scrollBehavior = "auto";
+      track.style.scrollSnapType = "none";
+    }
+    track.scrollLeft = startScroll.current - dx;
   };
-  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+  const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDown.current) return;
     isDown.current = false;
     const track = trackRef.current;
-    if (!track) return;
-    track.releasePointerCapture(e.pointerId);
+    if (!track || !dragMoved.current) return;
+    if (track.hasPointerCapture(e.pointerId)) track.releasePointerCapture(e.pointerId);
+    track.style.scrollBehavior = "";
+    track.style.scrollSnapType = "";
     const step = stepPx();
-    if (step > 0) {
-      const i = Math.round(track.scrollLeft / step);
-      goTo(i);
-    }
+    if (step > 0) goTo(Math.round(track.scrollLeft / step));
   };
 
-  /** Prevent the drag gesture from triggering the card's <Link> navigation. */
+  /** Et drag skal aldri aapne et kort. Et vanlig klikk/trykk skal alltid gjoere det. */
   const onClickCapture = (e: React.MouseEvent) => {
     if (dragMoved.current) {
       e.preventDefault();
       e.stopPropagation();
+      dragMoved.current = false;
     }
   };
 
@@ -109,8 +127,8 @@ export default function ServicesSlider() {
         ref={trackRef}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
         onClickCapture={onClickCapture}
         role="region"
         aria-roledescription="carousel"
@@ -123,6 +141,7 @@ export default function ServicesSlider() {
             data-slide
             aria-roledescription="slide"
             aria-label={`${i + 1} av ${services.length} — ${s.title}`}
+            draggable={false}
             className="group relative flex-none snap-start overflow-hidden text-paper"
             style={{
               // 82vw mobile, ~40vw desktop, cap width so it looks right on large screens

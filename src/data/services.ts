@@ -313,3 +313,18 @@ export const services: Service[] = [
     imageAlt: "Lys stue med grå sofa, plante og rundt sidebord i tre"
   }
 ];
+
+/** Rekkefoelgen tjenestene vises i paa forsiden (eiers oenske, des. 2026). */
+export const homeServiceOrder = [
+  "terrasse-og-uterom",
+  "fasade",
+  "tilbygg",
+  "rehabilitering",
+  "vinduer-og-dorer",
+  "innvendig"
+] as const;
+
+/** Tjenestene i forsidens rekkefoelge. Ukjente slugs hoppes over. */
+export const servicesInHomeOrder: Service[] = homeServiceOrder
+  .map((slug) => services.find((s) => s.slug === slug))
+  .filter((s): s is Service => Boolean(s));

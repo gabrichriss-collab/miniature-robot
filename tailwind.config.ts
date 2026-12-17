@@ -27,10 +27,13 @@ const config: Config = {
         night: "rgb(var(--c-night) / <alpha-value>)",
 
         /* --- Gamle, varme farger ---------------------------------
-           Brukes fortsatt av undersidene til fase 2 er godkjent.
            Ikke bruk dem i nye komponenter. */
-        ink: "#0a0a0a",
-        bone: "#e7e5df",
+        /* ink og bone peker naa paa det hvite systemet (korrigering
+           des. 2026), slik at alle undersider — ogsaa prisestimatet —
+           faar samme hvite flate og samme tekstfarge som forsiden uten
+           at logikken i komponentene roeres. */
+        ink: "rgb(var(--c-charcoal) / <alpha-value>)",
+        bone: "rgb(var(--c-paper) / <alpha-value>)",
         stone: "#c9c4bc",
         char: "#1a1a1a",
         moss: "#3a3e35",

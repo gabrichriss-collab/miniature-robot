@@ -23,25 +23,25 @@ export function generateMetadata({ params }: Params): Metadata {
 
 function ImageStrip({
   images,
-  eyebrow
+  label
 }: {
   images: string[];
-  eyebrow: string;
+  label: string;
 }) {
   return (
     <section className="mx-auto max-w-[var(--page-max)] px-6 py-14 md:px-10 md:py-20">
-      <p className="eyebrow mb-6 text-ink/60">{eyebrow}</p>
+      <p className="kicker mb-6">{label}</p>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {images.map((src, i) => (
           <div
-            key={`${eyebrow}-${i}`}
-            className="relative overflow-hidden bg-stone/40"
+            key={`${label}-${i}`}
+            className="relative overflow-hidden bg-surface"
             style={{ aspectRatio: "4 / 3" }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={src}
-              alt={`${eyebrow} ${i + 1}`}
+              alt={`${label} ${i + 1}`}
               className="absolute inset-0 h-full w-full object-cover"
               loading="lazy"
             />
@@ -62,11 +62,23 @@ export default function ProjectPage({ params }: Params) {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative -mt-24 flex h-[90svh] w-full items-end overflow-hidden bg-ink text-bone">
+      {/* Toppdel i samme hvite system som resten av nettstedet:
+          tekst oeverst, prosjektfotografiet under. */}
+      <header className="mx-auto max-w-[var(--page-max)] px-6 pb-12 pt-28 md:px-10 md:pb-16 md:pt-40">
+        <p className="kicker fade-in">
+          {project.category} · {project.location} · {project.year}
+        </p>
+        <h1 className="display t-page fade-in mt-3 max-w-[20ch] md:mt-4" style={{ animationDelay: "120ms" }}>
+          {project.title}
+        </h1>
+        <p className="lede fade-in mt-5 md:mt-6" style={{ animationDelay: "240ms" }}>
+          {project.shortDescription}
+        </p>
+      </header>
+      <div className="mx-auto max-w-[var(--page-max)] px-6 md:px-10">
         <div
           aria-hidden
-          className="absolute inset-0"
+          className="aspect-[4/3] w-full md:aspect-[21/9]"
           style={{
             background: project.gradient,
             backgroundImage: project.heroImage
@@ -76,29 +88,14 @@ export default function ProjectPage({ params }: Params) {
             backgroundPosition: project.heroImagePosition ?? "center"
           }}
         />
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/25"
-        />
-        <div className="relative z-10 mx-auto flex w-full max-w-[var(--page-max)] flex-col justify-end px-6 pb-16 md:px-10 md:pb-24">
-          <p className="eyebrow mb-4 text-bone/70">
-            {project.category} · {project.location} · {project.year}
-          </p>
-          <h1 className="headline text-[clamp(2.5rem,7vw,5.5rem)]">
-            {project.title}
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-bone/85">
-            {project.shortDescription}
-          </p>
-        </div>
-      </section>
+      </div>
 
       {/* Sections */}
       {project.challenge && (
         <section className="mx-auto max-w-[var(--page-max)] px-6 py-20 md:px-10 md:py-28">
           <div className="grid gap-14 md:grid-cols-12">
             <div className="md:col-span-4">
-              <p className="eyebrow text-ink/60">Utgangspunktet</p>
+              <h2 className="display t-sub">Utgangspunktet</h2>
             </div>
             <p className="md:col-span-8 max-w-2xl text-lg text-ink/85">
               {project.challenge}
@@ -107,13 +104,13 @@ export default function ProjectPage({ params }: Params) {
         </section>
       )}
 
-      {before.length > 0 && <ImageStrip eyebrow="Før" images={before} />}
+      {before.length > 0 && <ImageStrip label="Før" images={before} />}
 
       {project.solution && (
         <section className="mx-auto max-w-[var(--page-max)] px-6 py-20 md:px-10 md:py-28">
           <div className="grid gap-14 md:grid-cols-12">
             <div className="md:col-span-4">
-              <p className="eyebrow text-ink/60">Løsningen</p>
+              <h2 className="display t-sub">Løsningen</h2>
             </div>
             <p className="md:col-span-8 max-w-2xl text-lg text-ink/85">
               {project.solution}
@@ -126,7 +123,7 @@ export default function ProjectPage({ params }: Params) {
         <section className="mx-auto max-w-[var(--page-max)] px-6 py-20 md:px-10 md:py-28">
           <div className="grid gap-14 md:grid-cols-12">
             <div className="md:col-span-4">
-              <p className="eyebrow text-ink/60">Utførelsen</p>
+              <h2 className="display t-sub">Utførelsen</h2>
             </div>
             <p className="md:col-span-8 max-w-2xl text-lg text-ink/85">
               {project.execution}
@@ -136,17 +133,17 @@ export default function ProjectPage({ params }: Params) {
       )}
 
       {process.length > 0 && (
-        <ImageStrip eyebrow="Underveis" images={process} />
+        <ImageStrip label="Underveis" images={process} />
       )}
 
       {project.details && (
-        <section className="bg-ink text-bone">
+        <section className="bg-surface">
           <div className="mx-auto max-w-[var(--page-max)] px-6 py-20 md:px-10 md:py-28">
             <div className="grid gap-14 md:grid-cols-12">
               <div className="md:col-span-4">
-                <p className="eyebrow text-bone/70">Detaljene</p>
+                <h2 className="display t-sub">Detaljene</h2>
               </div>
-              <p className="md:col-span-8 max-w-2xl text-lg text-bone/85">
+              <p className="md:col-span-8 max-w-2xl text-lg text-ink/85">
                 {project.details}
               </p>
             </div>
@@ -154,25 +151,25 @@ export default function ProjectPage({ params }: Params) {
         </section>
       )}
 
-      {finished.length > 0 && <ImageStrip eyebrow="Ferdig" images={finished} />}
+      {finished.length > 0 && <ImageStrip label="Ferdig" images={finished} />}
 
       {/* CTA */}
-      <section className="border-t border-ink/10">
+      <section>
         <div className="mx-auto max-w-[var(--page-max)] px-6 py-24 md:px-10 md:py-32">
           <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-            <h2 className="headline max-w-2xl text-[clamp(2rem,5vw,3.75rem)]">
+            <h2 className="display t-section max-w-2xl">
               Vurderer du et lignende prosjekt?
             </h2>
             <div className="flex flex-wrap items-center gap-6">
               <Link
                 href="/prisestimat"
-                className="uline eyebrow"
+                className="link-line text-[0.9375rem]"
               >
                 Få prisestimat →
               </Link>
               <Link
                 href={`/kontakt?type=tilbud&prosjekt=${encodeURIComponent(project.title)}`}
-                className="group inline-flex items-center gap-3 border border-ink bg-ink px-7 py-4 eyebrow text-bone press hover:bg-transparent hover:text-ink"
+                className="btn btn-dark group !pr-5"
               >
                 Be om tilbud
                 <span aria-hidden className="transition-transform duration-500 ease-swoop group-hover:translate-x-1">

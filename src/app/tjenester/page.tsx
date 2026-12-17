@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
-import { services } from "@/data/services";
+import { servicesInHomeOrder as services } from "@/data/services";
+import Reveal from "@/components/Reveal";
+import ButtonArrow from "@/components/ButtonArrow";
 
 export const metadata: Metadata = {
   title: "Tjenester",
@@ -11,54 +13,41 @@ export const metadata: Metadata = {
 
 export default function TjenesterPage() {
   return (
-    <>
+    <div className="bg-paper text-charcoal">
       <PageHeader
         kicker="Tjenester"
         title="Det vi gjør."
         lede="Vi tar hele jobben fra befaring til overlevering — rehab, tilbygg, terrasse, fasade, vinduer og innvendige arbeider. Alt starter med en samtale og en gjennomgang av prosjektet."
       />
 
-      <section className="mx-auto max-w-[var(--page-max)] px-6 pb-28 md:px-10 md:pb-40">
-        <div className="rule mb-16" />
-        <ul className="grid gap-x-10 md:grid-cols-2">
+      <section className="mx-auto max-w-[var(--page-max)] px-6 pb-24 md:px-10 md:pb-32">
+        <ul className="grid gap-x-8 gap-y-12 md:grid-cols-2 md:gap-y-16 lg:grid-cols-3">
           {services.map((s, i) => (
-            <li key={s.slug}>
-              <Link
-                href={`/tjenester/${s.slug}`}
-                className="group block border-b border-ink/10 py-10 md:py-12"
-              >
-                <div>
-                  <h2 className="headline text-3xl md:text-4xl">{s.title}</h2>
-                  <p className="mt-3 max-w-lg text-ink/75">{s.lede}</p>
-                  <span
-                    aria-hidden
-                    className="eyebrow mt-5 inline-block text-ink/50 transition-transform duration-500 ease-swoop group-hover:translate-x-1"
-                  >
-                    Les mer →
-                  </span>
-                </div>
+            <Reveal as="li" key={s.slug} delay={(i % 3) * 80}>
+              <Link href={`/tjenester/${s.slug}`} className="group block">
+                <h2 className="display t-sub">{s.title}</h2>
+                <p className="mt-3 max-w-md text-[1.0625rem] leading-relaxed text-charcoal/75">{s.lede}</p>
+                <span className="mt-4 inline-flex items-center gap-2 text-[0.9375rem]">
+                  <span className="link-line group-hover:bg-[length:100%_1px]">Les mer</span>
+                  <ButtonArrow />
+                </span>
               </Link>
-            </li>
+            </Reveal>
           ))}
         </ul>
 
-        <div className="mt-20 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <p className="max-w-lg text-ink/75">
+        <Reveal className="mt-20 flex flex-col items-start justify-between gap-6 md:mt-28 md:flex-row md:items-center">
+          <p className="max-w-lg text-[1.0625rem] leading-relaxed text-charcoal/75">
             Har prosjektet flere elementer? De fleste jobber overlapper — vi
             tar rollen som ansvarlig håndverker og koordinerer det som
             trengs.
           </p>
-          <Link
-            href="/kontakt?type=tilbud"
-            className="group inline-flex items-center gap-3 border border-ink px-7 py-4 eyebrow press hover:bg-ink hover:text-bone"
-          >
+          <Link href="/kontakt?type=tilbud" className="btn btn-dark">
             Be om tilbud
-            <span aria-hidden className="transition-transform duration-500 ease-swoop group-hover:translate-x-1">
-              →
-            </span>
+            <span className="btn-arrow"><ButtonArrow /></span>
           </Link>
-        </div>
+        </Reveal>
       </section>
-    </>
+    </div>
   );
 }
