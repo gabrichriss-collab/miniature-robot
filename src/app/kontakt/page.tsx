@@ -41,29 +41,28 @@ export default function KontaktPage({
       />
 
       <section className="mx-auto max-w-[var(--page-max)] px-6 pb-28 md:px-10 md:pb-40">
-        <div className="rule mb-16" />
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-4 space-y-10">
             <div>
-              <p className="eyebrow mb-4 text-ink/60">Vi jobber i</p>
+              <p className="kicker mb-2">Vi jobber i</p>
               <p className="text-lg text-ink/85">
                 Bergen og omegn.
               </p>
             </div>
             <div>
-              <p className="eyebrow mb-4 text-ink/60">Direkte</p>
+              <p className="kicker mb-2">Direkte</p>
               <p className="text-lg text-ink/85">
-                <a href={`mailto:${site.email}`} className="uline">
+                <a href={`mailto:${site.email}`} className="link-line">
                   {site.email}
                 </a>
                 <br />
-                <a href={site.phoneHref} className="uline">
+                <a href={site.phoneHref} className="link-line">
                   {site.phone}
                 </a>
               </p>
             </div>
             <div>
-              <p className="eyebrow mb-4 text-ink/60">Åpningstider</p>
+              <p className="kicker mb-2">Åpningstider</p>
               <p className="text-ink/80">
                 Man – fre · 07 – 16
                 <br />
@@ -71,7 +70,7 @@ export default function KontaktPage({
               </p>
             </div>
             <div>
-              <p className="eyebrow mb-4 text-ink/60">Organisasjonsnummer</p>
+              <p className="kicker mb-2">Organisasjonsnummer</p>
               <p className="text-ink/80">
                 Org. nr. {site.orgNumber}
                 <br />

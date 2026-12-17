@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/data/projects";
-import { services } from "@/data/services";
-import ServicesCarousel from "@/components/ServicesCarousel";
-import ProcessStory from "@/components/ProcessStory";
+import ServicesSlider from "@/components/ServicesSlider";
+import ProcessCarousel from "@/components/ProcessCarousel";
 import FeaturedProjectsMosaic from "@/components/FeaturedProjectsMosaic";
 import UnderConstructionBanner from "@/components/UnderConstructionBanner";
 import HeroVideo from "@/components/HeroVideo";
@@ -47,7 +46,7 @@ export default function Home() {
   const hasRealProjects = projects.length > 0;
 
   return (
-    <div data-theme="white" className="bg-paper text-charcoal">
+    <div className="bg-paper text-charcoal">
       {/* 1. HERO — fullskjerms film, stor overskrift nede til venstre. */}
       <section
         data-hero
@@ -91,7 +90,7 @@ export default function Home() {
           </h1>
 
           <div
-            className="fade-in mt-8 flex flex-col gap-6 border-t border-paper/25 pt-6 md:mt-12 md:flex-row md:items-end md:justify-between md:pt-8"
+            className="fade-in mt-6 flex flex-col gap-6 md:mt-8 md:flex-row md:items-end md:justify-between"
             style={{ animationDelay: "700ms" }}
           >
             <p className="max-w-[30rem] text-[1rem] leading-snug text-paper/90 md:text-[1.0625rem]">
@@ -115,23 +114,7 @@ export default function Home() {
       {/* Utviklingsstripe — rett under hero-en, som avtalt. */}
       <UnderConstructionBanner />
 
-      {/* 2. TJENESTER I ÉN LINJE — besoekende ser med en gang hva vi gjoer. */}
-      <nav aria-label="Tjenester">
-        <div className="mx-auto flex max-w-[var(--page-max)] flex-col gap-3 px-6 py-6 md:flex-row md:items-center md:gap-10 md:px-10">
-          <span className="label shrink-0 text-muted">Tjenester</span>
-          <ul className="flex flex-wrap gap-x-6 gap-y-1 md:gap-x-8">
-            {services.map((s) => (
-              <li key={s.slug}>
-                <Link href={`/tjenester/${s.slug}`} className="link-line inline-block py-2 text-[0.9375rem] text-charcoal">
-                  {s.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
-
-      {/* 3. HOLDNING — én stor setning, slik firmaet faktisk jobber. */}
+      {/* 2. HOLDNING — én stor setning, slik firmaet faktisk jobber. */}
       <section className="mx-auto max-w-[var(--page-max)] px-6 py-16 md:px-10 md:py-28">
         <div className="grid md:grid-cols-12">
           <Reveal className="md:col-span-9 md:col-start-4">
@@ -147,11 +130,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. TJENESTER — karusell med sentrert overskrift. */}
-      <ServicesCarousel />
+      {/* 4. TJENESTER — den opprinnelige slideren (store fotokort, 3:4,
+          tekst i bildet, dra/sveip, lange tynne piler). */}
+      <section aria-labelledby="tjenester-tittel" className="pb-20 pt-4 md:pb-28 md:pt-8">
+        <div className="mx-auto mb-10 flex max-w-[var(--page-max)] flex-col gap-6 px-6 md:mb-14 md:flex-row md:items-end md:justify-between md:px-10">
+          <Reveal>
+            <h2 id="tjenester-tittel" className="display t-section max-w-[16ch]">
+              Små jobber og store prosjekter.
+            </h2>
+            <p className="mt-4 max-w-[28rem] text-[1.0625rem] leading-relaxed text-muted md:mt-5">
+              Fra en ny trapp på terrassen til et større tilbygg. Vi hjelper deg
+              med tømrerarbeid i Bergen, Nordhordland og omegn.
+            </p>
+          </Reveal>
+          <Link href="/tjenester" className="inline-flex shrink-0 items-center gap-2 text-[0.9375rem]">
+            <span className="link-line">Alle tjenester</span>
+            <Arrow />
+          </Link>
+        </div>
+        <ServicesSlider />
+      </section>
 
-      {/* 5. SLIK JOBBER VI — rulle-fortelling i fem steg. */}
-      <ProcessStory />
+      {/* 5. SLIK JOBBER VI — sentrert karusell styrt av vanlig rulling. */}
+      <ProcessCarousel />
 
       {/* 6. DET SOM IKKE VISES — den ene moerke seksjonen. */}
       <section className="bg-night text-paper">

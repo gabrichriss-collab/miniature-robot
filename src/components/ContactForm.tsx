@@ -103,7 +103,7 @@ export default function ContactForm({
       />
 
       <label className="block">
-        <span className="eyebrow text-ink/60">
+        <span className="kicker">
           Fortell kort om prosjektet <span aria-hidden>*</span>
         </span>
         <textarea
@@ -117,13 +117,13 @@ export default function ContactForm({
       </label>
 
       <label className="block">
-        <span className="eyebrow text-ink/60">Bilder</span>
+        <span className="kicker">Bilder</span>
         <input
           type="file"
           name="photos"
           multiple
           accept="image/*"
-          className="mt-3 block w-full text-sm text-ink/80 file:mr-4 file:border file:border-ink/30 file:bg-transparent file:px-4 file:py-2 file:eyebrow file:text-ink hover:file:bg-ink hover:file:text-bone"
+          className="mt-3 block w-full text-sm text-ink/80 file:mr-4 file:border file:border-ink/30 file:bg-transparent file:px-4 file:py-2 file:label file:text-ink hover:file:bg-ink hover:file:text-bone"
         />
         <span className="mt-2 block text-xs text-ink/50">
           Bilder av området eller inspirasjon hjelper oss å svare presist.
@@ -137,7 +137,7 @@ export default function ContactForm({
       />
 
       <div className="mt-6 border-t border-ink/10 pt-8">
-        <p className="eyebrow mb-6 text-ink/60">Kontaktinformasjon</p>
+        <p className="kicker mb-6">Kontaktinformasjon</p>
         <div className="grid gap-8 md:grid-cols-2">
           <Field label="Navn" name="name" required autoComplete="name" />
           <Field
@@ -187,7 +187,7 @@ export default function ContactForm({
       <div className="mt-4 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <p
           id="form-status"
-          className={`eyebrow text-sm ${
+          className={`label text-sm ${
             status === "ok"
               ? "text-moss"
               : status === "error"
@@ -204,7 +204,7 @@ export default function ContactForm({
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group inline-flex items-center gap-4 border border-ink px-8 py-5 eyebrow press hover:bg-ink hover:text-bone disabled:opacity-60"
+          className="group inline-flex items-center gap-4 border border-ink px-8 py-5 label press hover:bg-ink hover:text-bone disabled:opacity-60"
         >
           {status === "sending" ? "Sender…" : "Send forespørsel"}
           <span
@@ -238,7 +238,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="eyebrow text-ink/60">
+      <span className="kicker">
         {label}
         {required ? <span aria-hidden> *</span> : ""}
       </span>
@@ -270,7 +270,7 @@ function Select({
 }) {
   return (
     <label className="block">
-      <span className="eyebrow text-ink/60">
+      <span className="kicker">
         {label}
         {required ? <span aria-hidden> *</span> : ""}
       </span>

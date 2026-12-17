@@ -30,7 +30,6 @@ export default function ProsjekterPage() {
       />
 
       <section className="mx-auto max-w-[var(--page-max)] px-6 pb-28 md:px-10 md:pb-40">
-        <div className="rule mb-16" />
         {hasRealProjects ? (
           <div className="grid grid-cols-12 gap-8">
             {projects.map((p, i) => (
@@ -61,10 +60,10 @@ export default function ProsjekterPage() {
                       className="noise absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"
                     />
                     <div className="relative z-10 flex h-full flex-col justify-end p-6 text-bone md:p-8">
-                      <p className="eyebrow text-bone/70">
+                      <p className="text-[0.8125rem] text-bone/80">
                         {p.category} · {p.year}
                       </p>
-                      <h2 className="headline mt-3 text-3xl md:text-5xl">
+                      <h2 className="display t-sub mt-2">
                         {p.title}
                       </h2>
                     </div>
@@ -80,20 +79,20 @@ export default function ProsjekterPage() {
             ))}
           </div>
         ) : (
-          <div className="border border-ink/10 py-24 text-center">
-            <p className="eyebrow text-ink/50">
+          <div className="max-w-xl">
+            <h2 className="display t-sub">
               Prosjektbilder legges ut fortløpende
-            </p>
-            <p className="mx-auto mt-6 max-w-md text-ink/70">
+            </h2>
+            <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink/75">
               Vi jobber nå med å publisere ferdige prosjekter fra Bergen og
               omegn. I mellomtiden kan du be om referanser
               direkte.
             </p>
             <Link
               href="/kontakt"
-              className="uline mt-10 inline-block eyebrow"
+              className="mt-6 inline-flex items-center gap-2 text-[0.9375rem]"
             >
-              Be om referanser →
+              <span className="link-line">Be om referanser</span> →
             </Link>
           </div>
         )}

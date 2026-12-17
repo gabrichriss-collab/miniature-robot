@@ -125,15 +125,14 @@ export default function PersonvernPage() {
       />
 
       <section className="mx-auto max-w-[var(--page-max)] px-6 pb-28 md:px-10 md:pb-40">
-        <div className="rule mb-16" />
         <div className="grid gap-14 md:grid-cols-12">
           <aside className="md:col-span-4">
-            <p className="eyebrow text-ink/60">Sist oppdatert</p>
+            <p className="kicker">Sist oppdatert</p>
             <p className="mt-3 text-ink/80">{updated}</p>
             <ul className="mt-10 space-y-3">
               {sections.map((s, i) => (
                 <li key={s.h} className="flex gap-4 text-sm text-ink/70">
-                  <a href={`#s-${i + 1}`} className="uline">
+                  <a href={`#s-${i + 1}`} className="link-line">
                     {s.h}
                   </a>
                 </li>
@@ -143,8 +142,8 @@ export default function PersonvernPage() {
           <div className="md:col-span-8 space-y-14">
             {sections.map((s, i) => (
               <article key={s.h} id={`s-${i + 1}`}>
-                <h2 className="headline text-3xl md:text-4xl">{s.h}</h2>
-                <div className="mt-6 space-y-4 text-ink/85">{s.body}</div>
+                <h2 className="display t-sub">{s.h}</h2>
+                <div className="mt-4 space-y-4 text-ink/85">{s.body}</div>
               </article>
             ))}
           </div>

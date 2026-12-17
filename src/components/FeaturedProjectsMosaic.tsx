@@ -65,10 +65,10 @@ export default function FeaturedProjectsMosaic({
             className="noise absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-transparent"
           />
           <div className="relative z-10 flex h-full flex-col justify-end p-6 md:p-10">
-            <p className="eyebrow text-paper/75">
+            <p className="label text-paper/75">
               {p.category} · {p.year}
             </p>
-            <h3 className="headline mt-3 text-3xl md:text-5xl">
+            <h3 className="display mt-3 text-3xl md:text-5xl">
               {p.title}
             </h3>
             <p className="mt-2 text-paper/75">{p.location}</p>

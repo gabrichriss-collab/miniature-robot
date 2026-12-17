@@ -303,7 +303,7 @@ export default function PrisestimatBuilder({
       >
         {rows.length === 0 ? (
           <div className="border-y border-ink/10 py-16 text-center">
-            <p className="headline text-3xl md:text-4xl">Ingen poster ennå.</p>
+            <p className="display text-3xl md:text-4xl">Ingen poster ennå.</p>
             <p className="mx-auto mt-4 max-w-md text-ink/70">
               Legg til en ny post, eller velg fra prislista.
             </p>
@@ -311,10 +311,10 @@ export default function PrisestimatBuilder({
         ) : (
           <div className="border-y border-ink/15">
             <div className="hidden md:grid grid-cols-[minmax(0,1fr)_4.5rem_5rem_7rem_2rem] items-center gap-3 border-b border-ink/10 py-3 lg:grid-cols-[minmax(0,1fr)_5rem_6rem_8rem_2.5rem] lg:gap-4">
-              <span className="eyebrow text-ink/50">Hva skal gjøres</span>
-              <span className="eyebrow text-center text-ink/50">Enhet</span>
-              <span className="eyebrow text-right text-ink/50">Mengde</span>
-              <span className="eyebrow text-right text-ink/50">Arbeid</span>
+              <span className="kicker">Hva skal gjøres</span>
+              <span className="label text-center text-ink/50">Enhet</span>
+              <span className="label text-right text-ink/50">Mengde</span>
+              <span className="label text-right text-ink/50">Arbeid</span>
               <span aria-hidden />
             </div>
 
@@ -335,14 +335,14 @@ export default function PrisestimatBuilder({
           <button
             type="button"
             onClick={() => addRow()}
-            className="eyebrow min-h-[44px] border border-ink px-5 py-3 transition-colors hover:bg-ink hover:text-bone"
+            className="label min-h-[44px] border border-ink px-5 py-3 transition-colors hover:bg-ink hover:text-bone"
           >
             + Ny post
           </button>
           <button
             type="button"
             onClick={() => setShowBrowse(true)}
-            className="eyebrow min-h-[44px] border border-ink/40 px-5 py-3 transition-colors hover:bg-ink hover:text-bone"
+            className="label min-h-[44px] border border-ink/40 px-5 py-3 transition-colors hover:bg-ink hover:text-bone"
           >
             Bla i prisliste →
           </button>
@@ -383,7 +383,7 @@ export default function PrisestimatBuilder({
           <div className="grid gap-12 lg:grid-cols-12">
             {estimate.hasPricedLines ? (
             <div className="lg:col-span-7">
-              <p className="eyebrow mb-6 text-ink/60">Last ned som PDF</p>
+              <p className="kicker mb-6">Last ned som PDF</p>
               <div className="grid gap-6 md:grid-cols-2">
                 <Field label="Navn *" placeholder="Ditt navn" value={customerName} onChange={setCustomerName} required />
                 <Field label="E-post *" type="email" placeholder="deg@epost.no" value={customerEmail} onChange={setCustomerEmail} required />
@@ -398,7 +398,7 @@ export default function PrisestimatBuilder({
                   type="button"
                   disabled={!canSubmit || sending}
                   onClick={downloadPdf}
-                  className="group inline-flex items-center gap-4 border border-ink bg-ink px-8 py-5 eyebrow text-bone press hover:bg-transparent hover:text-ink disabled:opacity-40 disabled:hover:bg-ink disabled:hover:text-bone"
+                  className="group inline-flex items-center gap-4 border border-ink bg-ink px-8 py-5 label text-bone press hover:bg-transparent hover:text-ink disabled:opacity-40 disabled:hover:bg-ink disabled:hover:text-bone"
                 >
                   {sending ? "Genererer PDF…" : "Last ned prisestimat"}
                   <span aria-hidden className="transition-transform group-hover:translate-x-1">
@@ -408,7 +408,7 @@ export default function PrisestimatBuilder({
                 <button
                   type="button"
                   onClick={() => setShowSummary(true)}
-                  className="uline eyebrow inline-flex min-h-[44px] items-center"
+                  className="uline label inline-flex min-h-[44px] items-center"
                 >
                   Se sammendrag →
                 </button>
@@ -426,8 +426,8 @@ export default function PrisestimatBuilder({
 
             <div className={estimate.hasPricedLines ? "lg:col-span-5" : "lg:col-span-8"}>
               <div className="border border-ink/20 p-6 md:p-8">
-                <p className="eyebrow mb-3 text-ink/60">Eller</p>
-                <p className="headline text-2xl md:text-3xl">
+                <p className="kicker mb-3">Eller</p>
+                <p className="display text-2xl md:text-3xl">
                   Vil du at vi vurderer prosjektet nærmere?
                 </p>
                 <p className="mt-3 text-ink/75">
@@ -441,7 +441,7 @@ export default function PrisestimatBuilder({
                   )}&melding=${encodeURIComponent(
                     buildEnquiryPrefill({ rows, estimate, projectName, message, customerPostal })
                   )}`}
-                  className="group mt-6 inline-flex items-center gap-3 border border-ink bg-ink px-7 py-4 eyebrow text-bone press hover:bg-transparent hover:text-ink"
+                  className="group mt-6 inline-flex items-center gap-3 border border-ink bg-ink px-7 py-4 label text-bone press hover:bg-transparent hover:text-ink"
                 >
                   Be om befaring
                   <span aria-hidden className="transition-transform duration-500 ease-swoop group-hover:translate-x-1">
@@ -495,7 +495,7 @@ function EstimatePanel({
   }
   if (!estimate) {
     return (
-      <p className="eyebrow text-ink/50">Beregner …</p>
+      <p className="kicker">Beregner …</p>
     );
   }
 
@@ -513,13 +513,13 @@ function EstimatePanel({
   if (!estimate.hasPricedLines) {
     return (
       <div className="border border-ink/20 p-6 md:p-8">
-        <p className="eyebrow mb-3 text-ink/60">Pris vurderes etter befaring</p>
+        <p className="kicker mb-3">Pris vurderes etter befaring</p>
         <p className="max-w-2xl text-ink/75">
           Arbeidet du har lagt inn kan vi ikke prise automatisk — det må ses på
           stedet. Be om en gratis, uforpliktende befaring, så får du et
           skriftlig tilbud.
         </p>
-        <a href="#steg-3" className="uline eyebrow mt-6 inline-flex min-h-[44px] items-center">
+        <a href="#steg-3" className="uline label mt-6 inline-flex min-h-[44px] items-center">
           Be om befaring ↓
         </a>
       </div>
@@ -533,7 +533,7 @@ function EstimatePanel({
     <div>
       <div>
         <fieldset>
-          <legend className="eyebrow mb-4 text-ink/60">Materialer</legend>
+          <legend className="kicker mb-4">Materialer</legend>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {visibleTiers.map((tier) => {
               const s = estimate.scenarios[tier];
@@ -551,10 +551,10 @@ function EstimatePanel({
                       : "border-ink/20 text-ink hover:border-ink/50"
                   }`}
                 >
-                  <span className={`eyebrow block ${selected ? "text-bone/70" : "text-ink/60"}`}>
+                  <span className={`label block ${selected ? "text-bone/70" : "text-ink/60"}`}>
                     {s.label}
                   </span>
-                  <span className="headline mt-4 block text-2xl md:text-3xl">
+                  <span className="display mt-4 block text-2xl md:text-3xl">
                     {incomplete ? "Fra " : ""}
                     {formatNok(s.totalIncVat)} kr
                   </span>
@@ -586,14 +586,14 @@ function EstimatePanel({
         ) : null}
 
         <div className="mt-8 border-t border-ink pt-6">
-          <p className="eyebrow mb-2 text-ink/60">
+          <p className="kicker mb-2">
             Veiledende estimat · {active.label}
             {estimate.selectedTier !== "none" && !active.materialEstimateComplete
               ? " · delvis materialestimat"
               : ""}
           </p>
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <span className="headline text-3xl md:text-5xl">
+            <span className="display text-3xl md:text-5xl">
               {formatNok(active.range.low)}
               <span className="text-ink/40"> – </span>
               {formatNok(active.range.high)} kr
@@ -619,7 +619,7 @@ function EstimatePanel({
 
         {estimate.unpriced.length > 0 && estimate.selectedTier !== "none" ? (
           <div className="mt-6 border border-dashed border-ink/20 p-4 text-sm text-ink/70">
-            <p className="eyebrow mb-2 text-ink/60">Avklares separat</p>
+            <p className="kicker mb-2">Avklares separat</p>
             <ul className="space-y-1">
               {estimate.unpriced.map((u) => (
                 <li key={u.label}>
@@ -635,12 +635,12 @@ function EstimatePanel({
             Timeforbruk, enhetspriser, forbruksmengder, svinn og prisbuffer
             forlater aldri serveren. */}
         <details className="mt-8 border border-ink/15">
-          <summary className="cursor-pointer px-4 py-3 eyebrow text-ink/70">
+          <summary className="cursor-pointer px-4 py-3 kicker">
             Se beregning
           </summary>
           <div className="space-y-8 border-t border-ink/10 p-4 text-sm text-ink/75 md:p-6">
             <section>
-              <p className="eyebrow mb-3 text-ink/60">Arbeid</p>
+              <p className="kicker mb-3">Arbeid</p>
               {estimate.lines.map((l) => (
                 <BreakdownRow
                   key={`labor-${l.id}`}
@@ -671,7 +671,7 @@ function EstimatePanel({
 
             {estimate.selectedTier !== "none" ? (
               <section>
-                <p className="eyebrow mb-3 text-ink/60">Materialer</p>
+                <p className="kicker mb-3">Materialer</p>
                 {estimate.lines.map((l) => (
                   <div key={`mat-${l.id}`} className="mb-3">
                     <BreakdownRow
@@ -760,13 +760,13 @@ function Step({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-tittel`} className="scroll-mt-28 border-t border-ink pt-8 md:pt-10">
+    <section id={id} aria-labelledby={`${id}-tittel`} className="scroll-mt-28 border-t border-line pt-8 md:pt-10">
       <div className="flex flex-col gap-3 md:flex-row md:gap-10">
-        <p className="eyebrow shrink-0 text-ink/50 md:w-32 md:pt-3">
+        <p className="label shrink-0 text-ink/50 md:w-32 md:pt-3">
           Steg {n} av 3
         </p>
         <div>
-          <h2 id={`${id}-tittel`} className="headline text-3xl md:text-4xl">
+          <h2 id={`${id}-tittel`} className="display t-section">
             {title}
           </h2>
           <p className="mt-3 max-w-2xl text-ink/70">{help}</p>
@@ -839,7 +839,7 @@ function RowItem({
         />
         {row.matchName ? (
           <div className="match-badge mt-3 text-ink/60">
-            <span className="eyebrow block text-[0.6rem] text-ink/70 md:mr-2 md:inline md:text-[0.72rem]">
+            <span className="label block text-[0.6rem] text-ink/70 md:mr-2 md:inline md:text-[0.72rem]">
               Auto
             </span>
             <p className="mt-1 text-sm leading-relaxed md:mt-0 md:inline md:text-xs">
@@ -920,7 +920,7 @@ function RowItem({
 
         {line?.requiresAssessment ? (
           <p className="mt-3 border-l-2 border-ink/40 pl-3 text-sm text-ink/75">
-            <span className="eyebrow mr-2 text-[0.6rem] text-ink/70 md:text-[0.68rem]">
+            <span className="label mr-2 text-[0.6rem] text-ink/70 md:text-[0.68rem]">
               Pris vurderes etter befaring
             </span>
             {line.pendingNote && line.pendingNote !== "Pris vurderes etter befaring." ? (
@@ -933,7 +933,7 @@ function RowItem({
       </div>
 
       <div className="md:contents">
-        <span className="eyebrow mb-2 block text-ink/50 md:hidden">Mengde</span>
+        <span className="label mb-2 block text-ink/50 md:hidden">Mengde</span>
         <div className="flex flex-row-reverse md:contents">
           <select
             className="field-control field-select press w-24 shrink-0 border-l-0 text-center md:w-auto md:border md:border-ink/20 md:px-2 md:py-2 md:text-center"
@@ -962,7 +962,7 @@ function RowItem({
       </div>
 
       <div className="md:contents">
-        <span className="eyebrow mb-1 block text-ink/50 md:hidden">
+        <span className="label mb-1 block text-ink/50 md:hidden">
           Estimert arbeid
         </span>
         <div className="text-right text-base font-medium text-ink md:text-lg">
@@ -994,7 +994,7 @@ function RowItem({
         aria-label="Fjern post"
         className="press mt-1 flex min-h-[44px] min-w-[44px] items-center justify-end gap-2 self-end text-ink/45 transition-colors hover:text-ink md:mt-0 md:justify-self-end"
       >
-        <span className="eyebrow text-[0.6rem] md:hidden">Fjern</span>
+        <span className="label text-[0.6rem] md:hidden">Fjern</span>
         <span aria-hidden className="text-xl leading-none">
           ×
         </span>
@@ -1016,7 +1016,7 @@ function RowSelect({
 }) {
   return (
     <label className="block md:flex md:items-center md:gap-2 md:text-xs md:text-ink/60">
-      <span className="eyebrow mb-2 block text-ink/50 md:mb-0 md:inline">
+      <span className="label mb-2 block text-ink/50 md:mb-0 md:inline">
         {label}
       </span>
       <select
@@ -1052,7 +1052,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="eyebrow text-ink/60">{label}</span>
+      <span className="kicker">{label}</span>
       <input
         type={type}
         required={required}
@@ -1096,7 +1096,7 @@ function ModalShell({
         onClick={(e) => e.stopPropagation()}
       >
         <header className="sticky top-0 z-10 flex items-center justify-between border-b border-ink/10 bg-bone px-6 py-5 md:px-10">
-          <p className="eyebrow">{title}</p>
+          <p className="label">{title}</p>
           <button
             type="button"
             onClick={requestClose}
@@ -1167,7 +1167,7 @@ function BrowseModal({
         ) : (
           Object.entries(cats).map(([cat, entries]) => (
             <section key={cat}>
-              <h3 className="headline mb-4 text-2xl">{cat}</h3>
+              <h3 className="display mb-4 text-2xl">{cat}</h3>
               <ul className="grid gap-3">
                 {entries.map((e) => (
                   <CatalogueRow key={e.id} item={e} onSelect={onSelect} />
@@ -1178,13 +1178,13 @@ function BrowseModal({
         )}
 
         <section>
-          <h3 className="headline mb-4 text-2xl">Etter befaring</h3>
+          <h3 className="display mb-4 text-2xl">Etter befaring</h3>
           <ul className="grid gap-3">
             {bySurvey.map((n) => (
               <li key={n.id} className="border-l-2 border-ink/30 py-3 pl-4 text-ink/80">
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="font-medium">{n.name}</span>
-                  <a className="uline eyebrow text-xs" href="/kontakt">
+                  <a className="uline label text-xs" href="/kontakt">
                     Book befaring →
                   </a>
                 </div>
@@ -1223,7 +1223,7 @@ function CatalogueRow({
             <span className="ml-3 text-sm text-ink/60">{item.note}</span>
           ) : null}
         </span>
-        <span className="eyebrow whitespace-nowrap text-ink/70">
+        <span className="label whitespace-nowrap text-ink/70">
           per {item.unit}
         </span>
       </button>
@@ -1264,9 +1264,9 @@ function SummaryModal({
         <table className="w-full border-collapse">
           <thead>
             <tr className="border-b border-ink/20">
-              <th className="eyebrow py-3 text-left text-ink/60">Beskrivelse</th>
-              <th className="eyebrow py-3 text-right text-ink/60">Mengde</th>
-              <th className="eyebrow py-3 text-right text-ink/60">Arbeid</th>
+              <th className="label py-3 text-left text-ink/60">Beskrivelse</th>
+              <th className="label py-3 text-right text-ink/60">Mengde</th>
+              <th className="label py-3 text-right text-ink/60">Arbeid</th>
             </tr>
           </thead>
           <tbody>
@@ -1313,8 +1313,8 @@ function SummaryModal({
             value={`${formatNok(active.vat)} kr`}
           />
           <div className="mt-4 flex items-baseline justify-between border-t border-ink pt-4">
-            <span className="eyebrow">Totalt</span>
-            <span className="headline text-3xl md:text-4xl">
+            <span className="label">Totalt</span>
+            <span className="display text-3xl md:text-4xl">
               {formatNok(active.totalIncVat)} kr
             </span>
           </div>
